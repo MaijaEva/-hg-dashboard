@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holistic Goddess · Executive Media Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  /* HG LIGHT THEME */
+  --plum: #4A2040; --plum2: #6B3560; --plum3: #f5eef3; --plum4: #3a1832;
+  --gold: #C9973A; --gold2: #E4B96A; --gold3: #FBF3E4; --gold-dim: rgba(201,151,58,0.12);
+  --cream: #FDFAF6; --sage: #7A9E7E; --sage2: #A8C4AB;
+  --green: #3d8b51; --green-bg: rgba(61,139,81,0.08); --green-border: rgba(61,139,81,0.25);
+  --red: #b84a38; --red-bg: rgba(184,74,56,0.07); --red-border: rgba(184,74,56,0.25);
+  --amber: #b87c20; --amber-bg: rgba(184,124,32,0.08); --amber-border: rgba(184,124,32,0.25);
+  --blue: #2d6fa8; --blue-bg: rgba(45,111,168,0.08); --blue-border: rgba(45,111,168,0.25);
+  --purple: #6b48a0; --purple-bg: rgba(107,72,160,0.08);
+  --text: #1a0f18; --text2: #5c4058; --text3: #9e8a9a;
+  --border: #e8d8e4; --border2: #d4b8cc;
+  --surface: #ffffff; --surface2: #faf5f8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5;overflow-x:hidden}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.nav-brand{display:flex;align-items:center;gap:16px;padding:16px 0}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--plum);letter-spacing:0.02em}
+.nav-logo span{color:var(--gold)}
+.nav-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--plum2);padding:3px 8px;border:1px solid var(--border2);border-radius:20px;background:var(--gold3)}
+.nav-tabs{display:flex;gap:2px}
+.tab-btn{padding:14px 20px;font-size:12px;font-weight:500;letter-spacing:0.03em;color:var(--text3);background:none;border:none;cursor:pointer;position:relative;transition:color 0.2s;white-space:nowrap}
+.tab-btn:hover{color:var(--plum)}
+.tab-btn.active{color:var(--plum)}
+.tab-btn.active::after{content:'';position:absolute;bottom:0;left:20px;right:20px;height:2px;background:var(--gold);border-radius:1px 1px 0 0}
+.nav-right{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:0.1em}
+
+/* PAGE */
+.page{display:none;padding:40px;max-width:1400px;margin:0 auto;animation:fadeIn 0.3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HEADINGS */
+.page-header{margin-bottom:36px}
+.page-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--plum);line-height:1.1;margin-bottom:8px}
+.page-title em{color:var(--gold);font-style:italic}
+.page-sub{font-size:13px;color:var(--text2);line-height:1.6}
+.sec-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:12px;margin-top:36px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px 22px;position:relative;overflow:hidden;transition:border-color 0.2s;box-shadow:0 1px 3px rgba(74,32,64,0.06)}
+.card:hover{border-color:var(--border2)}
+.card-gold-top::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.5}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:4px}
+.kpi-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 16px;transition:border-color 0.2s;box-shadow:0 1px 3px rgba(74,32,64,0.05)}
+.kpi-card:hover{border-color:var(--border2)}
+.kpi-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.kpi-value{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;line-height:1;margin-bottom:6px}
+.kpi-value.good{color:var(--green)}
+.kpi-value.warn{color:var(--amber)}
+.kpi-value.bad{color:var(--red)}
+.kpi-value.neutral{color:var(--plum)}
+.kpi-delta{font-family:'DM Mono',monospace;font-size:10px}
+.kpi-delta.up{color:var(--green)}.kpi-delta.down{color:var(--red)}.kpi-delta.flat{color:var(--text3)}
+.kpi-sub{font-size:10px;color:var(--text3);margin-top:3px}
+.kpi-card.highlight{border-color:rgba(201,151,58,0.3);background:var(--amber-bg)}
+
+/* CHANNEL CARDS */
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ch-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;overflow:hidden;transition:all 0.2s;box-shadow:0 1px 3px rgba(74,32,64,0.06)}
+.ch-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.ch-stripe{position:absolute;left:0;top:0;bottom:0;width:3px}
+.ch-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.ch-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--plum)}
+.ch-name-sub{font-size:10px;color:var(--text3);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:0.03em;border:1px solid}
+.pill.green{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.pill.red{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+.pill.amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}
+.pill.blue{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border)}
+.pill.purple{background:var(--purple-bg);color:var(--purple);border:1px solid rgba(154,122,196,0.25)}
+.pill.gray{background:#faf5f8;color:var(--text2);border-color:var(--border)}
+.ch-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.cm-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px}
+.cm-value{font-family:'DM Mono',monospace;font-size:13px;font-weight:500}
+.cm-value.good{color:var(--green)}.cm-value.bad{color:var(--red)}.cm-value.warn{color:var(--amber)}.cm-value.proj{color:var(--blue)}
+.ch-divider{height:1px;background:var(--border);margin:12px 0}
+.ch-insight{font-size:11px;color:var(--text2);line-height:1.6}
+.ch-insight strong{color:var(--text);font-weight:500}
+
+/* BUDGET TABLE */
+.btable-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.btable{width:100%;border-collapse:collapse}
+.btable th{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);background:#faf5f8}
+.btable td{padding:12px 16px;border-bottom:1px solid rgba(201,151,58,0.06);font-size:12px;vertical-align:middle}
+.btable tr:last-child td{border-bottom:none}
+.btable tr:hover td{background:rgba(201,151,58,0.03)}
+.btable .total-row td{background:#faf5f8;font-weight:500;border-top:1px solid var(--border);font-size:13px}
+.ch-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;flex-shrink:0}
+.roas-mini{display:flex;align-items:center;gap:6px}
+.roas-track{width:60px;height:3px;background:rgba(250,247,242,0.08);border-radius:2px;overflow:hidden}
+.roas-fill{height:100%;border-radius:2px}
+
+/* ALERTS */
+.alert{border-radius:10px;padding:16px 18px;margin-bottom:12px;border:1px solid;font-size:13px;line-height:1.7}
+.alert strong{font-weight:500}
+.alert.red{background:var(--red-bg);border-color:var(--red-border);color:var(--text2)}
+.alert.red strong{color:var(--red)}
+.alert.amber{background:var(--amber-bg);border-color:var(--amber-border);color:var(--text2)}
+.alert.amber strong{color:var(--amber)}
+.alert.green{background:var(--green-bg);border-color:var(--green-border);color:var(--text2)}
+.alert.green strong{color:var(--green)}
+.alert.blue{background:var(--blue-bg);border-color:var(--blue-border);color:var(--text2)}
+.alert.blue strong{color:var(--blue)}
+.alert.purple{background:var(--purple-bg);border-color:rgba(154,122,196,0.25);color:var(--text2)}
+.alert.purple strong{color:var(--purple)}
+
+/* QUESTION BOXES */
+.q-box{background:var(--gold-dim);border:1px solid var(--border2);border-radius:10px;padding:14px 18px;margin-top:12px}
+.q-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.q-item{display:flex;gap:8px;font-size:12px;color:var(--text2);line-height:1.5;padding:4px 0;border-bottom:1px solid rgba(201,151,58,0.1)}
+.q-item:last-child{border-bottom:none}
+.q-arrow{color:var(--gold);flex-shrink:0;font-size:11px}
+
+/* GATE CARDS */
+.gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gate{border:1px solid var(--border);border-radius:12px;padding:18px}
+.gate-type{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px}
+.gate-type.scale{color:var(--green)}.gate-type.stop{color:var(--red)}
+.gate-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:10px}
+.gate-rules{font-size:12px;color:var(--text2);line-height:1.8}
+.gate-rules .check{color:var(--green)}.gate-rules .cross{color:var(--red)}
+
+/* FORECAST TABLE */
+.fc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fc-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px}
+.fc-ch{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px}
+.fc-row{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid rgba(201,151,58,0.07)}
+.fc-row:last-of-type{border-bottom:none}
+.fk{color:var(--text3)}.fv{font-family:'DM Mono',monospace;font-size:11px;color:var(--text)}
+.fv.good{color:var(--green)}.fv.warn{color:var(--amber)}
+.fc-total{display:flex;justify-content:space-between;font-size:12px;font-weight:500;padding-top:8px;margin-top:6px;border-top:1px solid var(--border)}
+
+/* ISSUE REPORT */
+.issue-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.issue-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 20px;background:#faf5f8;border-bottom:1px solid var(--border)}
+.issue-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;flex-shrink:0}
+.in-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.in-amb{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.in-pur{background:var(--purple-bg);color:var(--purple);border:1px solid rgba(154,122,196,0.25)}
+.in-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.issue-title{font-size:14px;font-weight:500;color:var(--text)}
+.issue-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ib{padding:16px 20px;border-right:1px solid var(--border)}
+.ib:last-child{border-right:none}
+.ib-label{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:8px}
+.ib-text{font-size:12px;color:var(--text2);line-height:1.6}
+.ib-text strong{color:var(--text)}
+
+/* ROADMAP */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.rm-phase{padding:20px 18px;border-right:1px solid var(--border);position:relative}
+.rm-phase:last-child{border-right:none}
+.rm-phase::after{content:'→';position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:12px;z-index:1;background:#f5eef3;padding:2px 1px}
+.rm-phase:last-child::after{display:none}
+.rm-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+.rm-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:10px}
+.rm-steps{font-size:11px;color:var(--text2);line-height:1.8}
+.rm-steps strong{color:var(--text)}
+.rm-outcome{margin-top:10px;padding:7px 10px;border-radius:6px;font-size:11px;font-weight:500}
+.ro-red{background:var(--red-bg);color:var(--red)}.ro-amb{background:var(--amber-bg);color:var(--amber)}
+.ro-grn{background:var(--green-bg);color:var(--green)}.ro-pur{background:var(--purple-bg);color:var(--purple)}
+
+/* DAY-OVER-DAY */
+.monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.monitor-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
+.mc-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.checklist{list-style:none}
+.cl-item{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(201,151,58,0.07);font-size:12px;align-items:flex-start}
+.cl-item:last-child{border-bottom:none}
+.cl-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;margin-top:1px}
+.ci-red{background:var(--red-bg);color:var(--red)}.ci-amb{background:var(--amber-bg);color:var(--amber)}
+.ci-grn{background:var(--green-bg);color:var(--green)}.ci-blu{background:var(--blue-bg);color:var(--blue)}
+.cl-text{color:var(--text2);line-height:1.5}
+.cl-text strong{color:var(--text)}
+
+/* THRESHOLDS TABLE */
+.thresh-table{width:100%;border-collapse:collapse;font-size:12px}
+.thresh-table th{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.thresh-table td{padding:8px 12px;border-bottom:1px solid rgba(201,151,58,0.06)}
+.thresh-table tr:last-child td{border-bottom:none}
+.t-metric{font-weight:500;color:var(--text)}
+.t-good{color:var(--green);font-family:'DM Mono',monospace;font-size:11px}
+.t-warn{color:var(--amber);font-family:'DM Mono',monospace;font-size:11px}
+.t-stop{color:var(--red);font-family:'DM Mono',monospace;font-size:11px}
+.t-action{font-size:11px;color:var(--text2)}
+
+/* WEEKLY CADENCE */
+.cadence-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.day-col{border-right:1px solid var(--border);padding:16px 14px}
+.day-col:last-child{border-right:none}
+.day-name{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.day-tasks{font-size:11px;color:var(--text2);line-height:1.9}
+.day-tasks .task{display:flex;gap:6px;align-items:flex-start}
+.day-tasks .dot{width:5px;height:5px;border-radius:50%;margin-top:5px;flex-shrink:0}
+
+/* INTEGRATION */
+.int-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.int-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px}
+.int-icon{font-size:20px;margin-bottom:8px}
+.int-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+.int-status{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:8px}
+.is-live{background:var(--green-bg);color:var(--green)}
+.is-pending{background:var(--amber-bg);color:var(--amber)}
+.is-planned{background:var(--purple-bg);color:var(--purple)}
+.int-desc{font-size:11px;color:var(--text2);line-height:1.5}
+.int-steps{font-size:11px;color:var(--text2);line-height:1.7;margin-top:6px}
+.int-steps strong{color:var(--text)}
+
+/* INDUSTRY BENCH */
+.bench-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bench-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px}
+.bench-ch{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px}
+.bench-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(201,151,58,0.07);font-size:11px}
+.bench-row:last-of-type{border-bottom:none}
+.bk{color:var(--text2)}.bv-ind{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)}
+.bv-hg{font-family:'DM Mono',monospace;font-size:11px;font-weight:500}
+.bv-hg.good{color:var(--green)}.bv-hg.bad{color:var(--red)}.bv-hg.warn{color:var(--amber)}
+.bench-verdict{margin-top:10px;font-size:11px;padding:6px 10px;border-radius:6px}
+.bv-ahead{background:var(--green-bg);color:var(--green)}
+.bv-behind{background:var(--red-bg);color:var(--red)}
+.bv-close{background:var(--amber-bg);color:var(--amber)}
+
+/* CHARTS */
+.chart-wrap{position:relative}
+.chart-label{font-size:11px;color:var(--text2);margin-bottom:8px;font-weight:500}
+
+/* UTILITIES */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.mono{font-family:'DM Mono',monospace}
+.up{color:var(--green);font-family:'DM Mono',monospace;font-size:11px;font-weight:500}
+.dn{color:var(--red);font-family:'DM Mono',monospace;font-size:11px;font-weight:500}
+.nc{color:var(--amber);font-family:'DM Mono',monospace;font-size:11px;font-weight:500}
+.text2{color:var(--text2)}.text3{color:var(--text3)}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">Holistic <span>Goddess</span></div>
+    <div class="nav-badge">Executive Media Dashboard · Mar 2026</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab(0)">01 · Executive Summary</button>
+    <button class="tab-btn" onclick="showTab(1)">02 · Issue Report & Roadmap</button>
+    <button class="tab-btn" onclick="showTab(2)">03 · Daily Monitoring</button>
+    <button class="tab-btn" onclick="showTab(3)">04 · Weekly Optimization</button>
+  </div>
+  <div class="nav-right">Mar 24–30, 2026 · Live</div>
+</nav>
+
+<!-- ===== TAB 1: EXECUTIVE SUMMARY ===== -->
+<div class="page active" id="tab0">
+  <div style="max-width:1320px;margin:0 auto">
+
+    <div class="page-header">
+      <div class="page-eyebrow">Performance Overview</div>
+      <div class="page-title">Cross-Channel Media <em>Executive Summary</em></div>
+      <div class="page-sub">14-day blended performance · Triple Whale first-click attribution · Goals: $45 CPA · 2.0x ROAS · $65+ AOV<br>Channels: Meta Ads · Google Ads · Amazon (organic + planned) · TikTok (pre-launch)</div>
+    </div>
+
+    <div class="alert red">
+      <strong>🔴 Immediate action required:</strong> Meta blended ROAS dropped to 1.27x in W2 (Triple Whale), generating only $1,461 profit vs $4,248 in W1 — a 66% collapse. Root cause confirmed: simultaneous ABO relaunch + new landing page + LP split test. All three changes reset Meta's algorithm at once. Fix: end the split test today, cut Post ID to $300/day, add proven creative from old ABO into new campaign.
+    </div>
+    <div class="alert green">
+      <strong>🟢 Full store is healthier than paid data suggests:</strong> Total store profit W1 $16,099 → W2 $12,409 (−23%, not −62%). Organic, Direct, and Omnisend contributed ~$9,500 in profit that paid metrics miss. Google Brand Defense: 11.97x ROAS, $5.92 CPA, improving WoW. Amazon Frankincense: rank 72,364 with zero ads — significant latent demand being left uncaptured.
+    </div>
+
+    <!-- KPI SCORECARD -->
+    <div class="sec-label">14-Day Account Scorecard</div>
+    <div class="kpi-grid" style="margin-bottom:16px">
+      <div class="kpi-card">
+        <div class="kpi-label">Total store profit W1</div>
+        <div class="kpi-value good">$16,099</div>
+        <div class="kpi-delta flat">Mar 17–23 · all channels</div>
+        <div class="kpi-sub">807 orders · 2.03x ROAS</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total store profit W2</div>
+        <div class="kpi-value warn">$12,410</div>
+        <div class="kpi-delta down">▼ −$3,689 (−23%) WoW</div>
+        <div class="kpi-sub">840 orders · 1.74x ROAS</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">Meta profit collapse</div>
+        <div class="kpi-value bad">−66%</div>
+        <div class="kpi-delta down">$4,248 → $1,461 WoW</div>
+        <div class="kpi-sub">Root cause confirmed ↓</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Google ROAS (Brand Defense)</div>
+        <div class="kpi-value good">11.97x</div>
+        <div class="kpi-delta up">▲ +48% WoW · $5.92 CPA</div>
+        <div class="kpi-sub">Best channel. Capped at $30/day.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Amazon organic (30 days)</div>
+        <div class="kpi-value neutral">$1,405</div>
+        <div class="kpi-delta flat">Zero ad spend · 27 units</div>
+        <div class="kpi-sub">Frankincense rank: 72,364</div>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Blended store CPA (W2)</div>
+        <div class="kpi-value warn">$36.26</div>
+        <div class="kpi-delta down">▼ From $31.61 W1</div>
+        <div class="kpi-sub">Target: ≤$45 · Google pulls it down</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Meta NC ROAS (W2)</div>
+        <div class="kpi-value bad">0.90x</div>
+        <div class="kpi-delta down">▼ Below 1.0x — losing on new customers</div>
+        <div class="kpi-sub">Was 0.99x in W1</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Returning customer rate</div>
+        <div class="kpi-value good">35–50%</div>
+        <div class="kpi-delta up">▲ +85% vs Oct–Dec 2025</div>
+        <div class="kpi-sub">Makes Meta viable on LTV basis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Blended AOV (W2)</div>
+        <div class="kpi-value warn">$63.20</div>
+        <div class="kpi-delta down">▼ From $64.11 W1</div>
+        <div class="kpi-sub">Target: $65+. Bundle/sub-save underutilised.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Recommended daily spend</div>
+        <div class="kpi-value neutral">$1,995</div>
+        <div class="kpi-delta flat">Down from $4,300+ current</div>
+        <div class="kpi-sub">Meta restructured + Google scaled</div>
+      </div>
+    </div>
+
+    <!-- CHANNEL PERFORMANCE -->
+    <div class="sec-label">Channel Performance · Current State</div>
+    <div class="ch-grid">
+
+      <div class="ch-card">
+        <div class="ch-stripe" style="background:var(--red)"></div>
+        <div class="ch-head">
+          <div><div class="ch-name">Meta Ads</div><div class="ch-name-sub">Facebook + Instagram · W2 data</div></div>
+          <span class="pill red">🔧 Restructure Now</span>
+        </div>
+        <div class="ch-metrics">
+          <div><div class="cm-label">ROAS (TW)</div><div class="cm-value bad">1.27x</div></div>
+          <div><div class="cm-label">NC ROAS</div><div class="cm-value bad">0.90x</div></div>
+          <div><div class="cm-label">CPA</div><div class="cm-value bad">$48.96</div></div>
+          <div><div class="cm-label">Profit</div><div class="cm-value warn">$1,461</div></div>
+          <div><div class="cm-label">W1 Profit</div><div class="cm-value good">$4,248</div></div>
+          <div><div class="cm-label">Spend/day</div><div class="cm-value bad">~$4,300</div></div>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="ch-insight"><strong>Top ad sets:</strong> Botox (1.61x, $36 CPA) · Fakes_vs_HG (1.39x, $42 CPA) · BROAD (1.29x). <strong>Bleeding:</strong> Post ID ($15k spend, 0.96x ROAS). Fix: end LP split test, cut Post ID, scale Botox.</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-stripe" style="background:var(--green)"></div>
+        <div class="ch-head">
+          <div><div class="ch-name">Google Ads</div><div class="ch-name-sub">Brand Defense + High Intent Search</div></div>
+          <span class="pill green">🟢 Scale</span>
+        </div>
+        <div class="ch-metrics">
+          <div><div class="cm-label">Brand ROAS</div><div class="cm-value good">11.97x</div></div>
+          <div><div class="cm-label">Brand CPA</div><div class="cm-value good">$5.92</div></div>
+          <div><div class="cm-label">HI CPA</div><div class="cm-value warn">$29.17*</div></div>
+          <div><div class="cm-label">W2 Profit</div><div class="cm-value good">$349</div></div>
+          <div><div class="cm-label">Daily cap</div><div class="cm-value bad">$30/day</div></div>
+          <div><div class="cm-label">Ceiling</div><div class="cm-value good">$65/day</div></div>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="ch-insight"><strong>Brand Defense:</strong> exact-match branded, 42–45% CTR, improving WoW. Hard ceiling at $65/day. <strong>High Intent Search:</strong> 4 days old. Roll-On Format converting at $29.17 CPA*. Do not touch until April 10.</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-stripe" style="background:var(--blue)"></div>
+        <div class="ch-head">
+          <div><div class="ch-name">Amazon</div><div class="ch-name-sub">Organic now · $7,200/mo ads planned</div></div>
+          <span class="pill blue">Pre-Launch</span>
+        </div>
+        <div class="ch-metrics">
+          <div><div class="cm-label">Frankincense rank</div><div class="cm-value good">72,364</div></div>
+          <div><div class="cm-label">Organic rev/mo</div><div class="cm-value good">$1,405</div></div>
+          <div><div class="cm-label">FBA available</div><div class="cm-value bad">0 units</div></div>
+          <div><div class="cm-label">Planned spend</div><div class="cm-value proj">$240/day</div></div>
+          <div><div class="cm-label">Target ACOS</div><div class="cm-value proj">&lt;30%</div></div>
+          <div><div class="cm-label">Implied ROAS</div><div class="cm-value proj">3.3x</div></div>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="ch-insight"><strong>Do not launch ads yet.</strong> Frankincense FBA inventory is empty — ads with no stock = wasted spend + rank damage. Rush inventory first. Lavender (rank 726,757 vs Frankincense 72,364) needs listing overhaul before spending.</div>
+      </div>
+
+      <div class="ch-card">
+        <div class="ch-stripe" style="background:var(--purple)"></div>
+        <div class="ch-head">
+          <div><div class="ch-name">TikTok Ads</div><div class="ch-name-sub">$150/day · Not yet launched</div></div>
+          <span class="pill purple">Pre-Launch</span>
+        </div>
+        <div class="ch-metrics">
+          <div><div class="cm-label">Launch budget</div><div class="cm-value proj">$150/day</div></div>
+          <div><div class="cm-label">Target ROAS</div><div class="cm-value proj">2.0x</div></div>
+          <div><div class="cm-label">Target CPA</div><div class="cm-value proj">$40</div></div>
+          <div><div class="cm-label">Wk 1–2 est.</div><div class="cm-value warn">0.8–1.2x</div></div>
+          <div><div class="cm-label">Wk 4 est.</div><div class="cm-value proj">1.8–2.2x</div></div>
+          <div><div class="cm-label">Launch gate</div><div class="cm-value warn">Meta ≥1.5x</div></div>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="ch-insight"><strong>Launch only when Meta ROAS holds ≥1.5x for 7 days.</strong> Pre-launch prep: pixel on purchase event verified, TikTok-native LP built, 6–8 UGC hooks ready. Do not split attention during Meta restructure.</div>
+      </div>
+
+      <div class="ch-card" style="grid-column:span 2">
+        <div class="ch-stripe" style="background:var(--sage)"></div>
+        <div class="ch-head">
+          <div><div class="ch-name">Organic, Direct & Email</div><div class="ch-name-sub">Non-paid channels · Triple Whale all-channel view</div></div>
+          <span class="pill green">Strong & Stable</span>
+        </div>
+        <div class="ch-metrics" style="grid-template-columns:repeat(6,1fr)">
+          <div><div class="cm-label">Organic profit W2</div><div class="cm-value good">$4,365</div></div>
+          <div><div class="cm-label">Direct profit W2</div><div class="cm-value good">$4,260</div></div>
+          <div><div class="cm-label">Omnisend profit W2</div><div class="cm-value good">$787</div></div>
+          <div><div class="cm-label">Organic AOV</div><div class="cm-value good">$67.98</div></div>
+          <div><div class="cm-label">Direct AOV</div><div class="cm-value good">$69.51</div></div>
+          <div><div class="cm-label">Return rate trend</div><div class="cm-value good">35–50%</div></div>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="ch-insight">Organic & Direct together generated <strong>$8,625 in profit in W2 with zero ad spend</strong> — more than Meta's entire paid profit. This is the brand's structural health. Direct traffic profit increased WoW. These channels validate strong brand awareness built by paid spend, and protect the business during the Meta restructure period. Key question: <strong>what is driving the 35–50% returning customer rate?</strong> Omnisend flows, organic social, or word of mouth?</div>
+      </div>
+
+    </div>
+
+    <!-- RECOMMENDED BUDGETS -->
+    <div class="sec-label">Recommended Daily Budgets · All Channels</div>
+    <div class="btable-wrap" style="margin-bottom:16px">
+      <table class="btable">
+        <thead><tr>
+          <th>Channel</th><th>Daily Budget</th><th>Monthly</th>
+          <th>CPA Target</th><th>ROAS Target</th><th>Current ROAS</th>
+          <th>Performance</th><th>Phase</th><th>Action</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--red)"></span><strong>Meta — Post ID (cut)</strong></td>
+            <td style="color:var(--red)" class="mono">$300</td><td class="mono text3">$9,100</td>
+            <td class="mono">Diagnostic</td><td class="mono text3">—</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--red)">0.96x</span><div class="roas-track"><div class="roas-fill" style="width:16%;background:var(--red)"></div></div></div></td>
+            <td><span class="pill red" style="font-size:9px">Bleeding</span></td>
+            <td><span class="pill red" style="font-size:9px">Cut 86%</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--green)"></span><strong>Meta — Botox</strong></td>
+            <td style="color:var(--green)" class="mono">$400</td><td class="mono text3">$12,133</td>
+            <td class="mono" style="color:var(--green)">$36–42</td><td class="mono">1.6x+</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--green)">1.61x</span><div class="roas-track"><div class="roas-fill" style="width:54%;background:var(--green)"></div></div></div></td>
+            <td><span class="pill green" style="font-size:9px">Best in account</span></td>
+            <td><span class="pill green" style="font-size:9px">Scale ↑</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--sage)"></span><strong>Meta — Fakes_vs_HG</strong></td>
+            <td style="color:var(--green)" class="mono">$300</td><td class="mono text3">$9,100</td>
+            <td class="mono" style="color:var(--amber)">$40–45</td><td class="mono">1.4x+</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--green)">1.39x</span><div class="roas-track"><div class="roas-fill" style="width:46%;background:var(--green)"></div></div></div></td>
+            <td><span class="pill green" style="font-size:9px">Improving</span></td>
+            <td><span class="pill green" style="font-size:9px">Scale ↑</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--amber)"></span><strong>Meta — BROAD</strong></td>
+            <td class="mono">$500</td><td class="mono text3">$15,167</td>
+            <td class="mono">$45–52</td><td class="mono">1.3x+</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--amber)">1.29x</span><div class="roas-track"><div class="roas-fill" style="width:43%;background:var(--amber)"></div></div></div></td>
+            <td><span class="pill amber" style="font-size:9px">Raise cap → $55</span></td>
+            <td><span class="pill amber" style="font-size:9px">Hold + fix cap</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--amber)"></span><strong>Meta — New ABO</strong></td>
+            <td class="mono">$500</td><td class="mono text3">$15,167</td>
+            <td class="mono">$50–55</td><td class="mono">1.2x+ (learning)</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--purple)">Learning</span><div class="roas-track"><div class="roas-fill" style="width:15%;background:var(--purple)"></div></div></div></td>
+            <td><span class="pill purple" style="font-size:9px">Learning phase</span></td>
+            <td><span class="pill amber" style="font-size:9px">Fix LP → proven only</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--green)"></span><strong>Google — Brand Defense</strong></td>
+            <td style="color:var(--green)" class="mono">$65</td><td class="mono text3">$1,963</td>
+            <td class="mono" style="color:var(--green)">$20 max</td><td class="mono">≥5.0x</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--green)">11.97x</span><div class="roas-track"><div class="roas-fill" style="width:100%;background:var(--green)"></div></div></div></td>
+            <td><span class="pill green" style="font-size:9px">At ceiling</span></td>
+            <td><span class="pill green" style="font-size:9px">Raise $30→$65</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--purple)"></span><strong>Google — High Intent</strong></td>
+            <td class="mono">$80</td><td class="mono text3">$2,417</td>
+            <td class="mono">$42 (post-learning)</td><td class="mono">2.0x (wk 6)</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--purple)">4 days old</span><div class="roas-track"><div class="roas-fill" style="width:20%;background:var(--purple)"></div></div></div></td>
+            <td><span class="pill purple" style="font-size:9px">Learning — hold</span></td>
+            <td><span class="pill purple" style="font-size:9px">No touch Apr 10</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--blue)"></span><strong>Amazon Ads</strong></td>
+            <td style="color:var(--blue)" class="mono">$240</td><td style="color:var(--blue)" class="mono">$7,200</td>
+            <td class="mono" style="color:var(--blue)">ACOS &lt;30%</td><td class="mono">3.3x</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--blue)">Pre-launch</span></div></td>
+            <td><span class="pill blue" style="font-size:9px">After FBA live</span></td>
+            <td><span class="pill blue" style="font-size:9px">Inventory first</span></td>
+          </tr>
+          <tr>
+            <td><span class="ch-dot" style="background:var(--purple)"></span><strong>TikTok</strong></td>
+            <td style="color:var(--purple)" class="mono">$150</td><td class="mono text3">$4,533</td>
+            <td class="mono" style="color:var(--purple)">$40</td><td class="mono">2.0x</td>
+            <td><div class="roas-mini"><span class="mono" style="color:var(--purple)">Pre-launch</span></div></td>
+            <td><span class="pill purple" style="font-size:9px">Meta ≥1.5x first</span></td>
+            <td><span class="pill purple" style="font-size:9px">Build assets now</span></td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Total — restructured (now)</strong></td>
+            <td style="color:var(--amber)" class="mono"><strong>$1,995/day</strong></td>
+            <td class="mono"><strong>$60,280/mo</strong></td>
+            <td colspan="2" style="color:var(--amber)">Target: 2.0x blended</td>
+            <td colspan="2" style="color:var(--green)" class="mono">~2.0x projected</td>
+            <td></td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Total — all channels live (60 days)</strong></td>
+            <td style="color:var(--green)" class="mono"><strong>$2,385/day</strong></td>
+            <td style="color:var(--green)" class="mono"><strong>$72,013/mo</strong></td>
+            <td colspan="2" style="color:var(--green)">Target: 2.2x+ blended</td>
+            <td colspan="2" style="color:var(--green)" class="mono">~2.2x projected</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SCALE & STOP GATES -->
+    <div class="sec-label">Scale & Stop Gate Indicators</div>
+    <div class="gate-grid" style="margin-bottom:16px">
+      <div class="gate" style="border-color:var(--green-border);background:var(--green-bg)">
+        <div class="gate-type scale">🟢 Scale Gates — conditions to increase spend</div>
+        <div class="gate-title">When to add budget to any channel</div>
+        <div class="gate-rules">
+          <span class="check">✓</span> Meta blended ROAS ≥1.5x for 7 consecutive days<br>
+          <span class="check">✓</span> CPA ≤$45 for the ad set being scaled<br>
+          <span class="check">✓</span> Campaign has exited learning phase (50+ optimisation events)<br>
+          <span class="check">✓</span> ATC rate ≥20% on destination landing page<br>
+          <span class="check">✓</span> No active LP split tests running on the campaign<br>
+          <span class="check">✓</span> Google: Search Impression Share &lt;80% (budget leaving value on table)<br>
+          <span class="check">✓</span> Amazon: FBA available units &gt;0 before any spend increase<br>
+          <span class="check">✓</span> TikTok: only launch when all Meta conditions met first
+        </div>
+      </div>
+      <div class="gate" style="border-color:var(--red-border);background:var(--red-bg)">
+        <div class="gate-type stop">🔴 Stop Gates — conditions to cut or pause</div>
+        <div class="gate-title">When to immediately reduce or kill spend</div>
+        <div class="gate-rules">
+          <span class="cross">✗</span> Any ad set ROAS below 1.0x for 3+ consecutive days<br>
+          <span class="cross">✗</span> CPA exceeds $65 on any active campaign<br>
+          <span class="cross">✗</span> ATC rate drops below 15% (landing page broken signal)<br>
+          <span class="cross">✗</span> CPM rises above $50 (audience saturation)<br>
+          <span class="cross">✗</span> Triple Whale daily profit falls below $1,500/day<br>
+          <span class="cross">✗</span> Amazon FBA available units drops to zero<br>
+          <span class="cross">✗</span> New campaign + new LP launched simultaneously<br>
+          <span class="cross">✗</span> NC ROAS below 0.85x for 5+ days
+        </div>
+      </div>
+    </div>
+
+    <!-- REVENUE FORECAST -->
+    <div class="sec-label">Revenue Forecast · Next 8 Weeks</div>
+    <div class="two-col" style="margin-bottom:16px">
+      <div class="card card-gold-top">
+        <div class="chart-label">Weekly revenue projection — restructured scenario</div>
+        <div class="chart-wrap" style="height:220px"><canvas id="revForecast"></canvas></div>
+      </div>
+      <div class="card card-gold-top">
+        <div class="chart-label">ROAS by channel — current vs target</div>
+        <div class="chart-wrap" style="height:220px"><canvas id="roasByChannel"></canvas></div>
+      </div>
+    </div>
+    <div class="fc-grid" style="margin-bottom:16px">
+      <div class="fc-card">
+        <div class="fc-ch">Meta — restructured</div>
+        <div class="fc-row"><span class="fk">Daily spend</span><span class="fv">$1,850</span></div>
+        <div class="fc-row"><span class="fk">Target ROAS</span><span class="fv warn">2.0x</span></div>
+        <div class="fc-row"><span class="fk">Proj weekly rev</span><span class="fv">$25,900</span></div>
+        <div class="fc-row"><span class="fk">Gross profit 45%</span><span class="fv">$11,655</span></div>
+        <div class="fc-row"><span class="fk">Less ad spend</span><span class="fv" style="color:var(--red)">−$12,950</span></div>
+        <div class="fc-total"><span class="fk">Contribution</span><span class="fv warn">−$1,295/wk</span></div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Becomes positive at 2.5x ROAS or $70 AOV. LTV makes this viable.</div>
+      </div>
+      <div class="fc-card">
+        <div class="fc-ch">Google — both campaigns</div>
+        <div class="fc-row"><span class="fk">Daily spend</span><span class="fv">$145</span></div>
+        <div class="fc-row"><span class="fk">Projected ROAS</span><span class="fv good">6.0x</span></div>
+        <div class="fc-row"><span class="fk">Proj weekly rev</span><span class="fv">$6,090</span></div>
+        <div class="fc-row"><span class="fk">Gross profit 45%</span><span class="fv">$2,741</span></div>
+        <div class="fc-row"><span class="fk">Less ad spend</span><span class="fv" style="color:var(--red)">−$1,015</span></div>
+        <div class="fc-total"><span class="fk">Contribution</span><span class="fv good">+$1,726/wk</span></div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Only profitable channel on first purchase. Benchmark for Meta.</div>
+      </div>
+      <div class="fc-card">
+        <div class="fc-ch">Amazon Ads (Wk 5–8)</div>
+        <div class="fc-row"><span class="fk">Daily spend</span><span class="fv warn">$240</span></div>
+        <div class="fc-row"><span class="fk">Target ACOS</span><span class="fv good">25–30%</span></div>
+        <div class="fc-row"><span class="fk">Proj weekly rev</span><span class="fv">$5,600–$7,000</span></div>
+        <div class="fc-row"><span class="fk">Amazon fees ~28%</span><span class="fv" style="color:var(--red)">−$1,568–$1,960</span></div>
+        <div class="fc-row"><span class="fk">Ad spend</span><span class="fv" style="color:var(--red)">−$1,680</span></div>
+        <div class="fc-total"><span class="fk">Contribution</span><span class="fv good">+$1,050–$1,470</span></div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Wk 1–2: near break-even (ranking investment). Wk 5+: profitable.</div>
+      </div>
+      <div class="fc-card">
+        <div class="fc-ch">60-Day All Channels</div>
+        <div class="fc-row"><span class="fk">Total daily spend</span><span class="fv">$2,385</span></div>
+        <div class="fc-row"><span class="fk">Proj blended ROAS</span><span class="fv good">~2.2x</span></div>
+        <div class="fc-row"><span class="fk">Weekly revenue</span><span class="fv good">$36,000+</span></div>
+        <div class="fc-row"><span class="fk">Monthly spend</span><span class="fv">$72,013</span></div>
+        <div class="fc-row"><span class="fk">Proj monthly rev</span><span class="fv good">$158,400+</span></div>
+        <div class="fc-total"><span class="fk">Weekly contribution</span><span class="fv good">+$2,100+</span></div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px">Assumes Meta stabilises at 2.0x. Amazon and TikTok layer in from wk 4+.</div>
+      </div>
+    </div>
+
+    <!-- INDUSTRY BENCHMARKS -->
+    <div class="sec-label">Industry Benchmarks · Health & Wellness DTC USA</div>
+    <div class="bench-grid">
+      <div class="bench-card">
+        <div class="bench-ch">Meta Ads — Health & Wellness DTC</div>
+        <div class="bench-row"><span class="bk">Avg ROAS</span><span class="bv-ind">1.8–2.5x</span><span class="bv-hg warn">1.27x ↓</span></div>
+        <div class="bench-row"><span class="bk">Avg CPA</span><span class="bv-ind">$35–55</span><span class="bv-hg warn">$48.96</span></div>
+        <div class="bench-row"><span class="bk">Avg CTR (link)</span><span class="bv-ind">1.0–2.0%</span><span class="bv-hg good">2.3–3.0%</span></div>
+        <div class="bench-row"><span class="bk">Avg CPM</span><span class="bv-ind">$20–35</span><span class="bv-hg warn">$38–43</span></div>
+        <div class="bench-row"><span class="bk">Avg ATC rate</span><span class="bv-ind">18–28%</span><span class="bv-hg warn">16–26%</span></div>
+        <div class="bench-row"><span class="bk">CVR (purchase)</span><span class="bv-ind">2–5%</span><span class="bv-hg good">3.8–5.9%</span></div>
+        <div class="bench-verdict bv-close">ROAS and CPM behind benchmark. CTR and CVR are above average — the funnel is strong, budget allocation is the problem.</div>
+      </div>
+      <div class="bench-card">
+        <div class="bench-ch">Google Search — Health & Wellness DTC</div>
+        <div class="bench-row"><span class="bk">Brand search ROAS</span><span class="bv-ind">5–10x</span><span class="bv-hg good">11.97x ✓</span></div>
+        <div class="bench-row"><span class="bk">Non-brand ROAS</span><span class="bv-ind">2–4x</span><span class="bv-hg warn">Learning</span></div>
+        <div class="bench-row"><span class="bk">Brand CTR</span><span class="bv-ind">25–45%</span><span class="bv-hg good">42–45% ✓</span></div>
+        <div class="bench-row"><span class="bk">Search CVR</span><span class="bv-ind">3–8%</span><span class="bv-hg good">10–33%* ✓</span></div>
+        <div class="bench-row"><span class="bk">Avg CPC (non-brand)</span><span class="bv-ind">$1.50–3.00</span><span class="bv-hg good">$1.40 ✓</span></div>
+        <div class="bench-row"><span class="bk">Target CPA</span><span class="bv-ind">$30–50</span><span class="bv-hg good">$5.92–34 ✓</span></div>
+        <div class="bench-verdict bv-ahead">Brand Defense exceeds all benchmarks. High Intent Search early signals (Roll-On $29 CPA) suggest above-benchmark potential. *Roll-On Format group only.</div>
+      </div>
+      <div class="bench-card">
+        <div class="bench-ch">Amazon · Health & Beauty DTC</div>
+        <div class="bench-row"><span class="bk">Target ACOS</span><span class="bv-ind">20–30%</span><span class="bv-hg warn">TBD (pre-launch)</span></div>
+        <div class="bench-row"><span class="bk">Organic CVR (good listing)</span><span class="bv-ind">8–15%</span><span class="bv-hg warn">Unknown</span></div>
+        <div class="bench-row"><span class="bk">Avg review count (top)</span><span class="bv-ind">200–500+</span><span class="bv-hg warn">Low (new)</span></div>
+        <div class="bench-row"><span class="bk">Rank for top sellers</span><span class="bv-ind">&lt;50,000</span><span class="bv-hg good">72,364 (close)</span></div>
+        <div class="bench-row"><span class="bk">Launch ACOS (normal)</span><span class="bv-ind">40–70%</span><span class="bv-hg warn">Expected at launch</span></div>
+        <div class="bench-row"><span class="bk">Mature ACOS target</span><span class="bv-ind">20–25%</span><span class="bv-hg warn">Month 3+ target</span></div>
+        <div class="bench-verdict bv-close">Frankincense organic rank is close to top-seller territory. High launch ACOS is expected and normal — treat wk 1–4 as a ranking investment, not a profit centre.</div>
+      </div>
+    </div>
+
+    <!-- TEAM QUESTIONS -->
+    <div class="q-box" style="margin-top:20px">
+      <div class="q-label">Discussion Questions for the Team</div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What was the specific reason for pausing the old ABO (02.13) instead of duplicating it? Understanding this helps us build the change protocol.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What is on the new landing page that isn't on the proven one? What was the hypothesis being tested?</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What is driving the 35–50% returning customer rate — is it Omnisend flows, organic social, or natural repurchase? This determines how aggressively we can scale Meta acquisition spend.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What is the actual gross margin per SKU? Frankincense at $48.99 vs Golden at $32.99 has very different margin profiles and changes our CPA ceiling calculation.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>When will Frankincense FBA inventory show available units? Amazon ads cannot launch until this is live.</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 2: ISSUE REPORT ===== -->
+<div class="page" id="tab1">
+  <div style="max-width:1320px;margin:0 auto">
+
+    <div class="page-header">
+      <div class="page-eyebrow">Root Cause Analysis</div>
+      <div class="page-title">Issue Report & <em>Recovery Roadmap</em></div>
+      <div class="page-sub">Confirmed: 3 simultaneous changes caused the W2 profit drop · Triple Whale all-channel · Mar 17–30, 2026</div>
+    </div>
+
+    <div class="alert red"><strong>Confirmed root cause:</strong> ABO campaign paused and relaunched with new assets + new landing page introduced + split test between new LP and proven LP — all deployed simultaneously. Any one change would cause a CPA spike. All three together gave Meta zero reliable signal to optimise against. Total profit impact: −$2,787 on Meta alone in one week.</div>
+
+    <!-- W1 vs W2 -->
+    <div class="sec-label">Full Store WoW — Triple Whale All Channels</div>
+    <div class="two-col" style="margin-bottom:16px">
+      <div class="card" style="border-color:var(--green-border)">
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px;display:flex;justify-content:space-between"><span>W1 Mar 17–23</span><span class="pill green">$16,099 profit</span></div>
+        <table style="width:100%;font-size:11px;border-collapse:collapse">
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Meta</td><td style="text-align:right" class="mono" style="color:var(--green)">$4,248.62</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Google</td><td style="text-align:right" class="mono">$563.36</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Organic & Social</td><td style="text-align:right" class="mono">$5,030.31</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Direct</td><td style="text-align:right" class="mono">$4,087.43</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Omnisend</td><td style="text-align:right" class="mono">$936.93</td></tr>
+          <tr><td style="padding:4px 0;color:var(--text2)">Other</td><td style="text-align:right" class="mono">$1,232.80</td></tr>
+        </table>
+        <div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:8px;border-top:1px solid var(--border);font-weight:500"><span>Total profit</span><span class="mono" style="color:var(--green)">$16,099.45</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>Blended ROAS</span><span class="mono">2.03x</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3)"><span>Blended CPA</span><span class="mono">$31.61</span></div>
+      </div>
+      <div class="card" style="border-color:var(--amber-border)">
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px;display:flex;justify-content:space-between"><span>W2 Mar 24–30</span><span class="pill amber">$12,410 profit ▼</span></div>
+        <table style="width:100%;font-size:11px;border-collapse:collapse">
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Meta</td><td style="text-align:right;color:var(--amber)" class="mono">$1,461.66 ▼ −66%</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Google</td><td style="text-align:right" class="mono">$349.10</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Organic & Social</td><td style="text-align:right" class="mono">$4,365.56</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Direct</td><td style="text-align:right;color:var(--green)" class="mono">$4,260.20 ▲</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:4px 0;color:var(--text2)">Omnisend</td><td style="text-align:right" class="mono">$787.08</td></tr>
+          <tr><td style="padding:4px 0;color:var(--text2)">Excluded (negative)</td><td style="text-align:right;color:var(--red)" class="mono">−$329.53 ⚠</td></tr>
+        </table>
+        <div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:8px;border-top:1px solid var(--border);font-weight:500"><span>Total profit</span><span class="mono" style="color:var(--amber)">$12,409.70</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>Blended ROAS</span><span class="mono">1.74x</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3)"><span>Blended CPA</span><span class="mono">$36.26</span></div>
+      </div>
+    </div>
+
+    <!-- CAUSE ISSUES -->
+    <div class="sec-label">The 3 Simultaneous Changes — Cause Chain</div>
+
+    <div class="issue-card">
+      <div class="issue-head">
+        <div class="issue-num in-red">1</div>
+        <div class="issue-title">ABO campaign paused and relaunched with new creative assets — full learning reset</div>
+        <span class="pill red">Primary Cause</span>
+      </div>
+      <div class="issue-body">
+        <div class="ib">
+          <div class="ib-label">What happened</div>
+          <div class="ib-text">TESTING | ABO | 02.13 — your best campaign (2.38x ROAS, 8.43% CVR, $78 AOV) — was paused. A new ABO was launched with new creative assets. Pausing a campaign deletes all accumulated learning: which audiences convert, which placements work, which creative variants perform. Meta starts the new campaign completely blind.</div>
+        </div>
+        <div class="ib">
+          <div class="ib-label">What to do differently</div>
+          <div class="ib-text"><strong>Never pause a winning campaign to test new creative.</strong> Duplicate the campaign, add new creative in the duplicate, run both simultaneously. The original maintains conversion history and performance. The duplicate tests new assets. When the duplicate proves superiority after 50+ conversions, then scale it and gradually reduce the original. This preserves algorithmic learning throughout the test.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-head">
+        <div class="issue-num in-amb">2</div>
+        <div class="issue-title">New landing page introduced with no conversion history — unknown CVR injected into algorithm</div>
+        <span class="pill amber">Compounding Cause</span>
+      </div>
+      <div class="issue-body">
+        <div class="ib">
+          <div class="ib-label">What happened</div>
+          <div class="ib-text">A new LP with zero conversion history was introduced. The proven LP had established CVR data that Meta's algorithm used to build audience profiles. The new LP is an unknown — Meta cannot predict what type of person converts on it. Every dollar spent during this uncertainty phase returns lower efficiency. ATC rate on Post ID collapsed from 26.23% → 16.26%: <strong>the new LP is converting 38% fewer visitors at the cart step.</strong></div>
+        </div>
+        <div class="ib">
+          <div class="ib-label">Correct LP testing protocol</div>
+          <div class="ib-text"><strong>LP tests require stable, proven campaigns with 30+ weekly conversions.</strong> Run split test at the ad level (same campaign, same audience), 50/50 traffic split, for a minimum of 2 weeks or 50 purchases per variant. Judge on CPA and CVR, not just ATC. Never introduce a new LP simultaneously with a new campaign launch — the variables are uncontrolled and results are uninterpretable.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-head">
+        <div class="issue-num in-pur">3</div>
+        <div class="issue-title">Split test between new LP and proven LP — conversion signal halved across both destinations</div>
+        <span class="pill purple">Multiplier Effect</span>
+      </div>
+      <div class="issue-body">
+        <div class="ib">
+          <div class="ib-label">What happened</div>
+          <div class="ib-text">A split test divided traffic between two destinations simultaneously with a new campaign that had no conversion history. This is the multiplier. Split traffic means each LP receives half the conversion events — the algorithm needs 2x as many total events to reach the same confidence level. On a new campaign with no historical data, this compounds into near-complete signal blindness. Meta had no anchor point for any optimisation decision.</div>
+        </div>
+        <div class="ib">
+          <div class="ib-label">The test already has a winner</div>
+          <div class="ib-text"><strong>Stop the split test today.</strong> The ATC data tells you everything: proven LP (26% ATC) vs new LP (16% ATC). A 10 percentage point gap at this volume is statistically and practically significant. You don't need to wait for 50 conversions per variant when one variant has already demonstrated a 38% lower add-to-cart rate. End the test, send 100% to proven LP, and test the new LP properly in an isolated campaign at $150/day once the new ABO stabilises.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="issue-card">
+      <div class="issue-head">
+        <div class="issue-num in-blue">4</div>
+        <div class="issue-title">Excluded source showing −$329.53 profit in W2 — new negative signal not present in W1</div>
+        <span class="pill blue">Investigate</span>
+      </div>
+      <div class="issue-body">
+        <div class="ib">
+          <div class="ib-label">What happened</div>
+          <div class="ib-text">Triple Whale W2 shows an "Excluded" source with 19 purchases and −$329.53 profit. This was not present in W1. A negative profit source means the revenue from these 19 orders was less than the combined COGS and fees. Possible causes: refunds/returns attributed here, orders with discount codes that eliminate margin, subscription orders with incorrect margin assignment, or a tracking/integration issue.</div>
+        </div>
+        <div class="ib">
+          <div class="ib-label">How to diagnose</div>
+          <div class="ib-text"><strong>In Triple Whale:</strong> click into the Excluded row → view order IDs → cross-reference in Shopify. Look for: (1) refunds processed this week, (2) orders with a specific discount code reducing margin below cost, (3) subscription/Recharge orders being misclassified. Note: Recharge appeared as a new source in W2 with 1 order — this may indicate a subscription program launching, which could affect margin attribution.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="two-col" style="margin-bottom:16px">
+      <div class="card card-gold-top">
+        <div class="chart-label">Profit by source — W1 vs W2</div>
+        <div class="chart-wrap" style="height:220px"><canvas id="profitWow"></canvas></div>
+      </div>
+      <div class="card card-gold-top">
+        <div class="chart-label">Meta ad set performance — ROAS W1 vs W2</div>
+        <div class="chart-wrap" style="height:220px"><canvas id="adsetRoas"></canvas></div>
+      </div>
+    </div>
+
+    <!-- RECOVERY ROADMAP -->
+    <div class="sec-label">Recovery Roadmap · 4-Phase Plan</div>
+    <div class="roadmap" style="margin-bottom:16px">
+      <div class="rm-phase" style="background:rgba(196,106,90,0.06)">
+        <div class="rm-num">Phase 1 · Today</div>
+        <div class="rm-title">Stop the bleed</div>
+        <div class="rm-steps">
+          <strong>1.</strong> End LP split test — 100% to proven LP<br>
+          <strong>2.</strong> Cut Post ID $2,200 → $300/day<br>
+          <strong>3.</strong> Kill Others_vs_HG 2 (0.36x ROAS)<br>
+          <strong>4.</strong> Kill Steph's Ads 2 (0.47x ROAS)<br>
+          <strong>5.</strong> Scale Botox → $400/day<br>
+          <strong>6.</strong> Raise Google BD $30 → $65/day
+        </div>
+        <div class="rm-outcome ro-red">Saves ~$1,900/day · stops primary profit drain</div>
+      </div>
+      <div class="rm-phase" style="background:rgba(201,151,58,0.06)">
+        <div class="rm-num">Phase 2 · This Week</div>
+        <div class="rm-title">Accelerate recovery</div>
+        <div class="rm-steps">
+          <strong>1.</strong> Add proven creative from 02.13 into new ABO<br>
+          <strong>2.</strong> Raise BROAD cap $35 → $55<br>
+          <strong>3.</strong> Scale Fakes_vs_HG → $300/day<br>
+          <strong>4.</strong> Add Google negative keywords (hair, eyelashes etc.)<br>
+          <strong>5.</strong> Rush Frankincense FBA inventory<br>
+          <strong>6.</strong> Set Triple Whale $1,500/day profit alert
+        </div>
+        <div class="rm-outcome ro-amb">New ABO exits learning 2–3 weeks faster with proven creative anchor</div>
+      </div>
+      <div class="rm-phase" style="background:rgba(94,155,98,0.06)">
+        <div class="rm-num">Phase 3 · Apr 10</div>
+        <div class="rm-title">Evaluate & test properly</div>
+        <div class="rm-steps">
+          <strong>1.</strong> First Google High Intent review (search terms)<br>
+          <strong>2.</strong> Test new LP in isolated $150/day campaign<br>
+          <strong>3.</strong> Launch Amazon Ads at $240/day (if FBA live)<br>
+          <strong>4.</strong> Review new ABO — has CPA dropped below $50?<br>
+          <strong>5.</strong> Investigate Excluded profit source in Triple Whale<br>
+          <strong>6.</strong> Check Omnisend replenishment email timing
+        </div>
+        <div class="rm-outcome ro-grn">Amazon adds second profitable paid channel. Google High Intent data available.</div>
+      </div>
+      <div class="rm-phase" style="background:rgba(154,122,196,0.06)">
+        <div class="rm-num">Phase 4 · Apr 17+</div>
+        <div class="rm-title">Scale with confidence</div>
+        <div class="rm-steps">
+          <strong>1.</strong> If Meta ROAS ≥1.5x for 7 days → scale BROAD +20%<br>
+          <strong>2.</strong> Switch Google HI to tCPA at $42 (30+ conv)<br>
+          <strong>3.</strong> Launch TikTok at $150/day<br>
+          <strong>4.</strong> Scale Amazon to $300/day if ACOS &lt;35%<br>
+          <strong>5.</strong> Add Google Shopping/PMax campaign<br>
+          <strong>6.</strong> Expand successful new LP to all campaigns
+        </div>
+        <div class="rm-outcome ro-pur">All 4 channels active. Projected blended ROAS 2.0–2.2x.</div>
+      </div>
+    </div>
+
+    <!-- PROTOCOL -->
+    <div class="alert amber" style="margin-top:0">
+      <strong>Golden Rule — New Campaign Change Protocol:</strong> Change only ONE variable at a time. New campaign OR new creative OR new LP — never simultaneously. When relaunching: duplicate the winner (don't pause it), reduce budget to learning phase level ($300–500/day) during transition, run proven creative in the new campaign as an anchor, and monitor Triple Whale profit daily. LP tests require stable campaigns with 30+ weekly conversions and run for minimum 2 weeks before declaring a winner.
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Discussion Questions for the Team</div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What was the strategic hypothesis behind the new landing page? What problem was it trying to solve that the proven LP wasn't?</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Who approved the simultaneous ABO relaunch + new LP + split test? What was the expected outcome and over what timeline?</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What was the specific creative difference between old ABO (02.13) and new ABO? Understanding this tells us whether to reintroduce the old creative or continue with new.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Can we pull the ad-level performance from 02.13 to identify the exact 2–3 creatives driving the 2.38x ROAS and 8.43% CVR? These should be added to the new ABO immediately.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What is in the Excluded source in Triple Whale? Can we pull the 19 order IDs and cross-reference in Shopify to identify the negative profit driver?</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 3: DAILY MONITORING ===== -->
+<div class="page" id="tab2">
+  <div style="max-width:1320px;margin:0 auto">
+
+    <div class="page-header">
+      <div class="page-eyebrow">Campaign Operations</div>
+      <div class="page-title">Day-Over-Day Budget & <em>Campaign Monitoring</em></div>
+      <div class="page-sub">Daily optimization protocol · threshold triggers · what to check, when to act, and how to escalate</div>
+    </div>
+
+    <!-- DAILY THRESHOLDS -->
+    <div class="sec-label">Performance Thresholds · Traffic Light System</div>
+    <div class="btable-wrap" style="margin-bottom:16px">
+      <table class="thresh-table">
+        <thead><tr><th>Metric</th><th>🟢 On Track</th><th>🟡 Watch</th><th>🔴 Act Now</th><th>Action Required</th></tr></thead>
+        <tbody>
+          <tr><td class="t-metric">Meta Blended ROAS</td><td class="t-good">≥1.5x</td><td class="t-warn">1.2–1.49x</td><td class="t-stop">&lt;1.2x</td><td class="t-action">Cut budget on all sub-1.0x ad sets. Escalate to media buyer.</td></tr>
+          <tr><td class="t-metric">Meta CPA</td><td class="t-good">≤$45</td><td class="t-warn">$45–$55</td><td class="t-stop">&gt;$55</td><td class="t-action">Pause ad sets above $65 CPA. Review creative and LP.</td></tr>
+          <tr><td class="t-metric">Meta NC ROAS</td><td class="t-good">≥1.0x</td><td class="t-warn">0.85–0.99x</td><td class="t-stop">&lt;0.85x</td><td class="t-action">Immediately reduce cold prospecting budget by 50%.</td></tr>
+          <tr><td class="t-metric">ATC Rate</td><td class="t-good">≥20%</td><td class="t-warn">16–20%</td><td class="t-stop">&lt;15%</td><td class="t-action">Check LP, pause if below 15% for 3 consecutive days.</td></tr>
+          <tr><td class="t-metric">Meta CPM</td><td class="t-good">&lt;$35</td><td class="t-warn">$35–$50</td><td class="t-stop">&gt;$50</td><td class="t-action">Audience saturation. Expand targeting or refresh creative.</td></tr>
+          <tr><td class="t-metric">Triple Whale Daily Profit</td><td class="t-good">≥$1,800</td><td class="t-warn">$1,200–$1,800</td><td class="t-stop">&lt;$1,200</td><td class="t-action">Review all channels. Identify profit drain. Escalate same day.</td></tr>
+          <tr><td class="t-metric">Google Brand IS</td><td class="t-good">≥85%</td><td class="t-warn">70–85%</td><td class="t-stop">&lt;70%</td><td class="t-action">Increase Brand Defense budget. Check for competitor conquesting.</td></tr>
+          <tr><td class="t-metric">Google High Intent CPA</td><td class="t-good">&lt;$42 (wk 6+)</td><td class="t-warn">$42–$60</td><td class="t-stop">&gt;$60 (wk 6+)</td><td class="t-action">Review search terms. Add negatives. Adjust bids gradually.</td></tr>
+          <tr><td class="t-metric">Amazon ACOS</td><td class="t-good">&lt;30% (wk 5+)</td><td class="t-warn">30–45%</td><td class="t-stop">&gt;45% (wk 5+)</td><td class="t-action">Pause non-converting keywords. Reduce bids by 20%.</td></tr>
+          <tr><td class="t-metric">Store Blended ROAS</td><td class="t-good">≥2.0x</td><td class="t-warn">1.5–2.0x</td><td class="t-stop">&lt;1.5x</td><td class="t-action">Full account review. Suspend all scaling decisions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- DAILY CADENCE -->
+    <div class="sec-label">Daily Monitoring Cadence</div>
+    <div class="cadence-grid" style="margin-bottom:16px;background:#fff;border-radius:14px">
+      <div class="day-col">
+        <div class="day-name">Monday</div>
+        <div class="day-tasks">
+          <div class="task"><div class="dot" style="background:var(--red)"></div><span>Pull Triple Whale weekly profit summary</span></div>
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Review WoW ROAS by channel</span></div>
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Check Meta ad set level CPA — flag anything >$55</span></div>
+          <div class="task"><div class="dot" style="background:var(--blue)"></div><span>Review Amazon ACOS if ads live</span></div>
+          <div class="task"><div class="dot" style="background:var(--green)"></div><span>Confirm budget pacing vs plan</span></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Tuesday</div>
+        <div class="day-tasks">
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Check Meta CPM and frequency by ad set</span></div>
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Review ATC rate per campaign vs 20% target</span></div>
+          <div class="task"><div class="dot" style="background:var(--green)"></div><span>Google: check daily impression share</span></div>
+          <div class="task"><div class="dot" style="background:var(--blue)"></div><span>Amazon: check keyword performance if live</span></div>
+          <div class="task"><div class="dot" style="background:var(--text3)"></div><span>Review any creative fatigue signals</span></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Wednesday</div>
+        <div class="day-tasks">
+          <div class="task"><div class="dot" style="background:var(--red)"></div><span>Mid-week profit check in Triple Whale</span></div>
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Meta: review new ad set performance (any launched this week)</span></div>
+          <div class="task"><div class="dot" style="background:var(--purple)"></div><span>TikTok (if live): check video completion rates</span></div>
+          <div class="task"><div class="dot" style="background:var(--green)"></div><span>Omnisend: check email purchase revenue vs prior week</span></div>
+          <div class="task"><div class="dot" style="background:var(--text3)"></div><span>Flag any threshold breaches to team</span></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Thursday</div>
+        <div class="day-tasks">
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Review Shopify conversion rate vs prior Thursday</span></div>
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Check Meta learning phase status on new campaigns</span></div>
+          <div class="task"><div class="dot" style="background:var(--blue)"></div><span>Google: review search terms report (weekly)</span></div>
+          <div class="task"><div class="dot" style="background:var(--green)"></div><span>Review returning customer rate trend in Shopify</span></div>
+          <div class="task"><div class="dot" style="background:var(--text3)"></div><span>Prepare weekend budget adjustments if needed</span></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Friday</div>
+        <div class="day-tasks">
+          <div class="task"><div class="dot" style="background:var(--red)"></div><span>Confirm all threshold alerts cleared before weekend</span></div>
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Review weekly total spend vs budget plan</span></div>
+          <div class="task"><div class="dot" style="background:var(--amber)"></div><span>Prepare weekly report data pull (see Tab 4)</span></div>
+          <div class="task"><div class="dot" style="background:var(--green)"></div><span>Scale decisions: any ad sets qualify for +20% increase?</span></div>
+          <div class="task"><div class="dot" style="background:var(--text3)"></div><span>Set weekend monitoring alerts in Triple Whale</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIMIZATION PROTOCOLS -->
+    <div class="sec-label">Optimization Decision Protocols</div>
+    <div class="monitor-grid" style="margin-bottom:16px">
+
+      <div class="monitor-card">
+        <div class="mc-title">Meta — When to Scale an Ad Set <span class="pill green" style="font-size:9px">Scale Protocol</span></div>
+        <ul class="checklist">
+          <li class="cl-item"><div class="cl-icon ci-grn">✓</div><div class="cl-text"><strong>ROAS ≥1.4x</strong> for 5+ consecutive days on the ad set</div></li>
+          <li class="cl-item"><div class="cl-icon ci-grn">✓</div><div class="cl-text"><strong>CPA ≤$45</strong> on same 5-day window</div></li>
+          <li class="cl-item"><div class="cl-icon ci-grn">✓</div><div class="cl-text"><strong>ATC rate ≥20%</strong> — destination LP is converting</div></li>
+          <li class="cl-item"><div class="cl-icon ci-grn">✓</div><div class="cl-text"><strong>Not in learning phase</strong> — 50+ optimisation events completed</div></li>
+          <li class="cl-item"><div class="cl-icon ci-grn">✓</div><div class="cl-text"><strong>Single LP only</strong> — no active split tests on this ad set</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text"><strong>Scale rule:</strong> +20% budget every 3 days maximum. CBO preferred. Never change bid strategy and budget simultaneously.</div></li>
+        </ul>
+      </div>
+
+      <div class="monitor-card">
+        <div class="mc-title">Meta — When to Cut or Pause <span class="pill red" style="font-size:9px">Stop Protocol</span></div>
+        <ul class="checklist">
+          <li class="cl-item"><div class="cl-icon ci-red">✗</div><div class="cl-text"><strong>ROAS &lt;1.0x</strong> for 3+ days — kill or cut to $100/day diagnostic</div></li>
+          <li class="cl-item"><div class="cl-icon ci-red">✗</div><div class="cl-text"><strong>CPA &gt;$65</strong> on any ad set spending &gt;$200/day</div></li>
+          <li class="cl-item"><div class="cl-icon ci-red">✗</div><div class="cl-text"><strong>ATC collapses &gt;30% WoW</strong> — LP or creative broken, pause immediately</div></li>
+          <li class="cl-item"><div class="cl-icon ci-red">✗</div><div class="cl-text"><strong>Frequency &gt;5.0x</strong> on any ad set — audience saturated, refresh creative</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text"><strong>Pause rule:</strong> Reduce to $100/day before full pause to preserve any residual learning. Full pause only when CPA is &gt;3x target.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text"><strong>Never pause and relaunch</strong> — duplicate and test in parallel instead.</div></li>
+        </ul>
+      </div>
+
+      <div class="monitor-card">
+        <div class="mc-title">Google — Monitoring Protocol <span class="pill purple" style="font-size:9px">Search Protocol</span></div>
+        <ul class="checklist">
+          <li class="cl-item"><div class="cl-icon ci-blu">→</div><div class="cl-text"><strong>Brand Defense:</strong> check Search Impression Share weekly. If &gt;90%, at ceiling — don't add budget. If &lt;80%, increase budget.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-blu">→</div><div class="cl-text"><strong>High Intent (until Apr 10):</strong> DO NOT TOUCH. Zero budget changes, zero bid edits, zero keyword additions. Learning phase only.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-grn">✓</div><div class="cl-text"><strong>Apr 10:</strong> Pull search terms report. Add negatives. Evaluate Roll-On Format CPA. Consider budget increase if CPA &lt;$35.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-grn">✓</div><div class="cl-text"><strong>Apr 17:</strong> Switch to tCPA bidding at $42 if 30+ conversions reached.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-red">✗</div><div class="cl-text"><strong>Never change both bid strategy and budget simultaneously</strong> in Google — always one at a time, 5+ days between changes.</div></li>
+        </ul>
+      </div>
+
+      <div class="monitor-card">
+        <div class="mc-title">Campaign Change Rules <span class="pill amber" style="font-size:9px">Golden Rules</span></div>
+        <ul class="checklist">
+          <li class="cl-item"><div class="cl-icon ci-amb">1</div><div class="cl-text"><strong>One variable at a time.</strong> New campaign OR new LP OR new creative — never all three simultaneously.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">2</div><div class="cl-text"><strong>Duplicate, don't pause.</strong> When testing new creative, duplicate the winning campaign. Never pause winners.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">3</div><div class="cl-text"><strong>Learning phase budget.</strong> New campaigns start at $300–500/day regardless of overall budget goals. Scale only after 50+ events.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">4</div><div class="cl-text"><strong>LP tests need stable campaigns.</strong> Only test new LPs on campaigns with 30+ weekly conversions and 2+ weeks of stability.</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">5</div><div class="cl-text"><strong>Monitor profit daily</strong> during any structural change. Set Triple Whale alert at $1,500/day minimum.</div></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="card card-gold-top" style="margin-bottom:16px">
+      <div class="chart-label">Projected CPA trajectory — from current $48.96 to $45 target (Meta)</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="cpaTrajectory"></canvas></div>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Discussion Questions — Daily Operations</div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Who currently has the authority to make budget changes on Meta? Is there an approval process for changes above a certain threshold (e.g. >$500/day change requires sign-off)?</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Are campaign changes logged anywhere? A shared change log (even a Google Sheet) would allow the team to correlate performance drops with specific actions within hours, not days.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Does Triple Whale have a Slack integration? Daily profit alerts sent to a team Slack channel would eliminate the "we didn't know until end of week" problem.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What is the weekend monitoring protocol? Meta spend continues Saturday–Sunday — who reviews performance and has authority to cut spend if thresholds are breached?</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 4: WEEKLY OPTIMIZATION ===== -->
+<div class="page" id="tab3">
+  <div style="max-width:1320px;margin:0 auto">
+
+    <div class="page-header">
+      <div class="page-eyebrow">Data Systems & Rolling Optimization</div>
+      <div class="page-title">Weekly Data Pull & <em>Platform Integration</em></div>
+      <div class="page-sub">Building toward automated YoY reporting · reducing manual data entry · connecting Meta, Shopify, Google, Amazon, and TikTok</div>
+    </div>
+
+    <!-- WEEKLY PULL TEMPLATE -->
+    <div class="sec-label">Weekly Data Pull — What to Capture Every Friday</div>
+    <div class="btable-wrap" style="margin-bottom:16px">
+      <table class="btable">
+        <thead><tr><th>Platform</th><th>Metric</th><th>Where to Pull</th><th>Why It Matters</th><th>YoY Tracking Value</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Triple Whale</strong></td><td>Total store profit, blended ROAS, NC ROAS, purchases by source</td><td>Attribution → All Channels → Last 7 days</td><td>True profitability picture across all channels</td><td>Weekly profit trend. YoY: seasonal patterns, brand growth.</td></tr>
+          <tr><td><strong>Meta Ads</strong></td><td>Spend, ROAS, CPA, ATC rate, CPM, frequency, profit per ad set</td><td>Ads Manager → Ads view → Custom columns</td><td>Ad set level health — identify winners/losers</td><td>Creative fatigue cycles. CPA improvement trajectory. AOV trends.</td></tr>
+          <tr><td><strong>Google Ads</strong></td><td>ROAS, CPA, impressions, CTR, Search IS, conversions per campaign</td><td>Google Ads → Campaigns → Last 7 days</td><td>Search demand health and brand equity signal</td><td>Branded search volume growth = brand awareness indicator.</td></tr>
+          <tr><td><strong>Shopify Analytics</strong></td><td>CVR, AOV, returning customer rate, revenue by product, checkout abandonment</td><td>Analytics → Overview + Sales by product</td><td>Store health independent of paid traffic</td><td>AOV growth, repurchase rate improvement, product mix shifts.</td></tr>
+          <tr><td><strong>Amazon Seller Central</strong></td><td>Units sold, revenue, rank per ASIN, ACOS (when ads live), returns</td><td>Business Reports → Sales dashboard</td><td>Channel diversification and organic brand strength</td><td>Rank trajectory, review velocity, YoY channel contribution.</td></tr>
+          <tr><td><strong>Omnisend</strong></td><td>Revenue from email, flow performance, open rates, repurchase flow timing</td><td>Omnisend Analytics → Revenue report</td><td>Email contribution to LTV and repeat purchase</td><td>Email revenue as % of total = brand loyalty health metric.</td></tr>
+          <tr><td><strong>TikTok Ads</strong></td><td>ROAS, CPA, CTR, video completion rates (25% + 100%), profit</td><td>TikTok Ads Manager → Campaign overview</td><td>Upper funnel health and creative performance</td><td>Creative half-life comparison. Hook rates by content type.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INTEGRATION ROADMAP -->
+    <div class="sec-label">Platform Integration Roadmap — Eliminating Manual Data Entry</div>
+    <div class="int-grid" style="margin-bottom:16px">
+
+      <div class="int-card">
+        <div class="int-icon">📊</div>
+        <div class="int-name">Triple Whale</div>
+        <div class="int-status is-live">Live</div>
+        <div class="int-desc">Your primary source of truth. Already connected to Meta, Google, and Shopify. De-duplicates attribution across channels.</div>
+        <div class="int-steps"><strong>Next step:</strong> Enable Slack daily profit alert. Set custom dashboard with weekly export. Add Amazon when ads launch. Connect TikTok pixel before launch.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">🔵</div>
+        <div class="int-name">Meta Ads → Triple Whale</div>
+        <div class="int-status is-live">Live</div>
+        <div class="int-desc">Connected via Triple Whale pixel. Blended attribution already flowing. Self-reported Meta ROAS vs TW First Click will always differ — use TW as the decision layer.</div>
+        <div class="int-steps"><strong>Improvement:</strong> Pull ad set level profit from TW (not just campaign level) for more granular weekly reporting. Enable Triple Whale's creative performance view.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">🟢</div>
+        <div class="int-name">Google Ads → Triple Whale</div>
+        <div class="int-status is-live">Live</div>
+        <div class="int-desc">Google conversions flowing through Triple Whale. Brand Defense and High Intent Search both visible. ROAS numbers validated.</div>
+        <div class="int-steps"><strong>Improvement:</strong> Tag all Google ad URLs with UTM parameters consistently (utm_source=google, utm_medium=cpc, utm_campaign=campaign-name). This improves GA4 attribution alongside TW.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">🛍️</div>
+        <div class="int-name">Shopify → Triple Whale</div>
+        <div class="int-status is-live">Live</div>
+        <div class="int-desc">Order data, revenue, AOV, and returning customer rate all flowing. Foundation of profit calculation in Triple Whale.</div>
+        <div class="int-steps"><strong>Improvement:</strong> Enable Shopify's built-in product analytics export on a weekly schedule. Set up a Google Sheet that auto-pulls Shopify weekly CSV for YoY comparison. Use Shopify Audiences for Meta targeting when available.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">🟠</div>
+        <div class="int-name">Amazon → Reporting</div>
+        <div class="int-status is-pending">In Progress</div>
+        <div class="int-desc">Amazon data is currently manual (Seller Central screenshots). Ads not yet live. Need integration before launch to avoid reporting gaps.</div>
+        <div class="int-steps"><strong>To do:</strong> (1) Connect Amazon MWS/SP-API to Triple Whale when available. (2) Until then: weekly manual pull of Business Reports CSV and paste into the weekly tracking sheet. (3) Set up Helium 10 or Jungle Scout for automated rank + ACOS tracking.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">🎵</div>
+        <div class="int-name">TikTok → Triple Whale</div>
+        <div class="int-status is-pending">Pre-Launch</div>
+        <div class="int-desc">TikTok pixel must be installed and verified on the purchase event BEFORE the first ad goes live. Triple Whale can connect to TikTok Ads for unified attribution.</div>
+        <div class="int-steps"><strong>Pre-launch checklist:</strong> (1) Install TikTok pixel via Shopify TikTok app. (2) Verify purchase event in TikTok Events Manager. (3) Connect TikTok to Triple Whale. (4) Test with a $1 spend to confirm conversion firing. Only then launch ads.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">📧</div>
+        <div class="int-name">Omnisend → Analytics</div>
+        <div class="int-status is-live">Live</div>
+        <div class="int-desc">Email revenue visible in Triple Whale (14 purchases, $787 profit in W2). Post-purchase flows active.</div>
+        <div class="int-steps"><strong>Improvement:</strong> Add UTM parameters to all Omnisend email CTA links (utm_source=omnisend, utm_medium=email, utm_campaign=flow-name). This improves attribution accuracy and allows Google Analytics to track email-influenced revenue separately from direct.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">📋</div>
+        <div class="int-name">Weekly Master Sheet</div>
+        <div class="int-status is-planned">Build This Week</div>
+        <div class="int-desc">A single Google Sheet that captures all weekly KPIs across channels, enabling rolling WoW and YoY comparison. Foundation for the YoY dashboard.</div>
+        <div class="int-steps"><strong>Columns:</strong> Week date · Meta spend/ROAS/CPA/profit · Google spend/ROAS/CPA · Amazon units/revenue/ACOS · TikTok spend/ROAS · Store profit (TW) · Blended ROAS · AOV · Returning customer rate · Notes. One row per week. Archive weekly. Review monthly for trends.</div>
+      </div>
+
+      <div class="int-card">
+        <div class="int-icon">📈</div>
+        <div class="int-name">YoY Dashboard (Future)</div>
+        <div class="int-status is-planned">Q3 2026</div>
+        <div class="int-desc">Once 3+ months of weekly data exists, build a rolling YoY dashboard comparing same-week performance across years. Reveals true seasonality patterns.</div>
+        <div class="int-steps"><strong>Build with:</strong> Google Looker Studio (free, connects to Sheets + GA4 + Google Ads), or Northbeam/Triple Whale's built-in cohort analysis. Requires: consistent UTM tagging, weekly data entry starting now, and product-level revenue tracking in Shopify.</div>
+      </div>
+
+    </div>
+
+    <!-- WEEKLY OPTIMIZATION CADENCE -->
+    <div class="sec-label">Weekly Optimization Agenda — Friday Report to Monday Action</div>
+    <div class="roadmap" style="margin-bottom:16px">
+      <div class="rm-phase">
+        <div class="rm-num">Friday · 30 min</div>
+        <div class="rm-title">Pull & Record</div>
+        <div class="rm-steps">
+          Pull all 7 data sources. Enter into weekly master sheet. Flag any threshold breaches. Calculate WoW deltas. Export Triple Whale weekly PDF. Add notes: any changes made this week, any anomalies observed.
+        </div>
+        <div class="rm-outcome ro-amb">Output: Weekly row added to master sheet. Anomalies flagged.</div>
+      </div>
+      <div class="rm-phase">
+        <div class="rm-num">Friday · 15 min</div>
+        <div class="rm-title">Analyse</div>
+        <div class="rm-steps">
+          Compare this week vs last week on profit, ROAS, CPA, and AOV. Identify the top 3 performing ad sets and bottom 3. Check if any scale or stop gates were triggered. Review creative fatigue signals (CTR declining, CPM rising).
+        </div>
+        <div class="rm-outcome ro-amb">Output: 3 scale decisions + 3 pause/cut decisions ready for Monday.</div>
+      </div>
+      <div class="rm-phase">
+        <div class="rm-num">Monday · 20 min</div>
+        <div class="rm-title">Execute</div>
+        <div class="rm-steps">
+          Implement all approved budget changes. Scale winners (+20%). Cut losers. Launch any new tests approved. Update campaign change log with timestamp + reason. Confirm all platforms tracking correctly.
+        </div>
+        <div class="rm-outcome ro-grn">Output: Budget changes live. Log updated. Team notified via Slack.</div>
+      </div>
+      <div class="rm-phase">
+        <div class="rm-num">Monthly · 60 min</div>
+        <div class="rm-title">Strategic Review</div>
+        <div class="rm-steps">
+          4-week rolling profit trend. Channel contribution shift. AOV and returning customer rate trend. LTV cohort analysis. Budget reallocation between channels. New channel launch readiness assessment. Industry benchmark comparison.
+        </div>
+        <div class="rm-outcome ro-pur">Output: Updated channel budget plan for next 30 days.</div>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="card card-gold-top" style="margin-bottom:16px">
+      <div class="chart-label">Rolling weekly profit tracker — what this dashboard will look like in 8 weeks of data</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="rollingProfit"></canvas></div>
+    </div>
+
+    <!-- WHAT TO IMPROVE -->
+    <div class="sec-label">Weekly Optimization Priorities — What to Improve Each Week</div>
+    <div class="monitor-grid" style="margin-bottom:16px">
+      <div class="monitor-card">
+        <div class="mc-title">Data Quality Improvements <span class="pill amber" style="font-size:9px">Ongoing</span></div>
+        <ul class="checklist">
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text">Add UTM parameters to every Omnisend email CTA link this week</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text">Standardise Meta campaign naming convention: [Brand] | [Type] | [Audience] | [Date]</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text">Create a campaign change log (Google Sheet) with: date, change made, reason, expected outcome</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text">Verify Google Analytics 4 is correctly attributing all paid channel traffic with consistent UTMs</div></li>
+          <li class="cl-item"><div class="cl-icon ci-amb">→</div><div class="cl-text">Build weekly master sheet template and populate first 2 weeks of historical data from screenshots already captured</div></li>
+        </ul>
+      </div>
+      <div class="monitor-card">
+        <div class="mc-title">Reporting Improvements <span class="pill blue" style="font-size:9px">Next 30 Days</span></div>
+        <ul class="checklist">
+          <li class="cl-item"><div class="cl-icon ci-blu">→</div><div class="cl-text">Connect Triple Whale to Slack — daily profit digest at 8am to #media-performance channel</div></li>
+          <li class="cl-item"><div class="cl-icon ci-blu">→</div><div class="cl-text">Build Looker Studio dashboard pulling from: Google Ads + GA4 + weekly master sheet</div></li>
+          <li class="cl-item"><div class="cl-icon ci-blu">→</div><div class="cl-text">Set up Amazon Seller Central weekly email report (Business Reports → Schedule delivery)</div></li>
+          <li class="cl-item"><div class="cl-icon ci-blu">→</div><div class="cl-text">Create Triple Whale custom view: ad set level profit sorted by contribution</div></li>
+          <li class="cl-item"><div class="cl-icon ci-blu">→</div><div class="cl-text">Add returning customer rate to weekly data pull — track as a leading indicator of brand health</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-box">
+      <div class="q-label">Discussion Questions — Data & Systems</div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Who owns the weekly data pull? Should this be the media buyer, an internal team member, or automated? The answer determines the format and timing of the master sheet.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Is Triple Whale's profit calculation using your actual gross margin per SKU, or an estimated blended margin? If it's using an estimate, how accurate is it, and should we update it?</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>Do we have Google Analytics 4 set up correctly with ecommerce tracking? GA4 provides the richest free multi-channel view and is essential for the Looker Studio YoY dashboard.</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>What's the process for sharing this dashboard with investors or the board? Should we build a simplified read-only version with just the top-line KPIs and forecasts?</span></div>
+      <div class="q-item"><span class="q-arrow">→</span><span>As Amazon and TikTok launch, how do we want to handle attribution overlap? A customer who sees a TikTok ad, clicks a Google branded search ad, and buys should be counted once — who gets credit?</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:32px;border-top:1px solid var(--border);margin-top:40px">
+  <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--text2)">Holistic <span style="color:var(--gold)">Goddess</span> · Executive Media Dashboard</div>
+  <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-top:6px;letter-spacing:0.1em">GENERATED MAR 31, 2026 · DATA: TRIPLE WHALE + META + GOOGLE · NEXT UPDATE: APR 7, 2026</div>
+  </div>
+
+  <!-- ══ WEEKLY DATA ENTRY WIDGET ══ -->
+  <div style="padding:0 40px 40px;max-width:1400px;margin:0 auto;">
+    <div class="data-entry-section">
+      <div class="data-entry-title">Weekly Data Entry · Build Your Rolling Scorecard</div>
+      <div class="data-entry-sub">Add this week's numbers every Monday morning. Data saves in your browser and persists between sessions — building your YoY dataset automatically over time.</div>
+      
+      <div class="instruction-steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Pull data every Monday.</strong> Open Triple Whale (all channels view), Meta Ads Manager (campaign level), Google Ads, and Shopify product report. Pull the previous 7 days (Mon–Sun).</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Enter the numbers below.</strong> Fill in what you have — not every field is required. Click Save. The scorecard updates automatically with colour-coded WoW change indicators.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Export to CSV anytime.</strong> Download all saved data as a spreadsheet. Paste into Google Sheets to build charts and YoY comparisons as your dataset grows week by week.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Always add a Notes field.</strong> Record every structural change made that week — new creative, LP change, budget adjustment, new campaign. This is your change log and is critical for diagnosing future drops.</div></div>
+      </div>
+
+      <div class="week-form">
+        <div class="form-col">
+          <div class="form-col-title">Week + Store-Level Data</div>
+          <div class="form-row">
+            <label class="form-label">Week Label <span>(e.g. "Apr 7–13, 2026")</span></label>
+            <input class="form-input" id="inp-week" type="text" placeholder="Auto-fills with current week">
+          </div>
+          <div class="form-group">
+            <div class="form-group-title">📊 From Triple Whale · All Channels</div>
+            <div class="form-grid">
+              <div class="form-row"><label class="form-label">Total Store Profit <span>($)</span></label><input class="form-input" id="inp-store-profit" type="number" placeholder="e.g. 12409"></div>
+              <div class="form-row"><label class="form-label">Blended Store ROAS</label><input class="form-input" id="inp-blended-roas" type="number" step="0.01" placeholder="e.g. 1.74"></div>
+              <div class="form-row"><label class="form-label">Total Paid Spend <span>($)</span></label><input class="form-input" id="inp-total-spend" type="number" placeholder="e.g. 30461"></div>
+              <div class="form-row"><label class="form-label">Blended AOV <span>($)</span></label><input class="form-input" id="inp-aov" type="number" step="0.01" placeholder="e.g. 63.20"></div>
+              <div class="form-row"><label class="form-label">Amazon Revenue <span>($)</span></label><input class="form-input" id="inp-amazon-rev" type="number" placeholder="e.g. 1405"></div>
+              <div class="form-row"><label class="form-label">Return Customer Rate <span>(%)</span></label><input class="form-input" id="inp-return-rate" type="number" step="0.1" placeholder="e.g. 42.5"></div>
+            </div>
+          </div>
+        </div>
+        <div class="form-col">
+          <div class="form-col-title">Channel Breakdown</div>
+          <div class="form-group">
+            <div class="form-group-title">📘 From Triple Whale · Meta Paid Channels</div>
+            <div class="form-grid">
+              <div class="form-row"><label class="form-label">Meta ROAS <span>(TW First Click)</span></label><input class="form-input" id="inp-meta-roas" type="number" step="0.01" placeholder="e.g. 1.27"></div>
+              <div class="form-row"><label class="form-label">Meta CPA <span>($)</span></label><input class="form-input" id="inp-meta-cpa" type="number" step="0.01" placeholder="e.g. 48.96"></div>
+              <div class="form-row"><label class="form-label">Meta Profit <span>($)</span></label><input class="form-input" id="inp-meta-profit" type="number" placeholder="e.g. 1461"></div>
+              <div class="form-row"><label class="form-label">Meta Spend <span>($)</span></label><input class="form-input" id="inp-meta-spend" type="number" placeholder="e.g. 30014"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-group-title">🔍 From Google Ads Manager</div>
+            <div class="form-grid">
+              <div class="form-row"><label class="form-label">Google Blended ROAS</label><input class="form-input" id="inp-google-roas" type="number" step="0.01" placeholder="e.g. 2.25"></div>
+              <div class="form-row"><label class="form-label">Google Total Spend <span>($)</span></label><input class="form-input" id="inp-google-spend" type="number" placeholder="e.g. 446"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Changes & Notes This Week <span>(what changed?)</span></label>
+            <input class="form-input" id="inp-notes" type="text" placeholder="e.g. Ended LP split test. Scaled Botox to $400/day. Raised Google to $65.">
+          </div>
+          <button class="save-btn" onclick="saveWeekData()">Save This Week's Data →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLLING SCORECARD TABLE -->
+    <div style="margin-top:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--plum);">Rolling Weekly Scorecard</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;">Colour-coded vs targets. WoW % shows after 2+ weeks of data.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="export-btn" onclick="exportCSV()">📥 Export CSV</button>
+          <button class="export-btn" style="color:var(--red);border-color:var(--red-border);" onclick="clearAllData()">🗑 Clear All</button>
+        </div>
+      </div>
+      <div class="scorecard-header">
+        <span>Week</span><span>Store Profit</span><span>Store ROAS</span><span>Meta ROAS</span><span>Meta CPA</span><span>Meta Profit</span><span>Google ROAS</span><span>Total Spend</span><span></span>
+      </div>
+      <div id="scorecard-rows"></div>
+      <div style="margin-top:10px;padding:12px 16px;background:var(--gold3);border:1px solid var(--amber-border);border-radius:10px;font-size:11px;color:var(--text2);line-height:1.7;">
+        <strong style="color:var(--plum);">📌 Building toward YoY:</strong> After 4 weeks, export to CSV and paste into Google Sheets. Create a "Weekly Data" tab and a "Charts" tab. After 12 weeks you have a quarter. After 52, a full year — enabling seasonal planning and budget forecasting with real Holistic Goddess data instead of industry averages.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Tab switching
+function showTab(idx) {
+  document.querySelectorAll('.page').forEach((p,i)=>{p.classList.toggle('active',i===idx)});
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{b.classList.toggle('active',i===idx)});
+}
+
+// Chart defaults
+Chart.defaults.color='rgba(250,247,242,0.5)';
+Chart.defaults.borderColor='rgba(201,151,58,0.1)';
+const F='DM Mono';
+
+// 1. Revenue forecast
+new Chart(document.getElementById('revForecast'),{
+  type:'line',
+  data:{
+    labels:['Now','Wk2','Wk3','Wk4','Wk5','Wk6','Wk7','Wk8'],
+    datasets:[
+      {label:'Meta',data:[25900,27000,28500,30000,31500,33000,35000,37000],borderColor:'#C9973A',backgroundColor:'rgba(201,151,58,0.05)',borderWidth:2,tension:0.4,pointRadius:3,fill:true},
+      {label:'Google',data:[6090,6200,6500,7000,7500,8000,8500,9000],borderColor:'#5E9B62',backgroundColor:'rgba(94,155,98,0.05)',borderWidth:2,tension:0.4,pointRadius:3,fill:true},
+      {label:'Amazon',data:[350,600,900,1500,2800,4200,5600,7000],borderColor:'#5A8FC4',backgroundColor:'rgba(90,143,196,0.05)',borderWidth:2,tension:0.4,pointRadius:3,fill:true},
+      {label:'TikTok',data:[0,0,0,1050,1600,2100,2600,3200],borderColor:'#9A7AC4',backgroundColor:'rgba(154,122,196,0.05)',borderWidth:2,tension:0.4,pointRadius:3,fill:true}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v.toLocaleString(),font:{family:F,size:10}},grid:{color:'rgba(201,151,58,0.08)'}},x:{ticks:{font:{family:F,size:10}},grid:{display:false}}}}
+});
+
+// 2. ROAS by channel
+new Chart(document.getElementById('roasByChannel'),{
+  type:'bar',
+  data:{
+    labels:['Meta W1','Meta W2','Google BD','Google HI','Target'],
+    datasets:[
+      {data:[1.43,1.27,11.97,1.35,2.0],backgroundColor:['#5E9B62','#C46A5A','#5E9B62','#9A7AC4','rgba(201,151,58,0.3)'],borderRadius:4,barPercentage:0.6},
+      {data:[2,2,2,2,2],type:'line',borderColor:'#C9973A',borderWidth:1.5,borderDash:[4,3],pointRadius:0,backgroundColor:'transparent',label:'2x target'}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:14,ticks:{callback:v=>v.toFixed(1)+'x',font:{family:F,size:10}},grid:{color:'rgba(201,151,58,0.08)'}},x:{ticks:{font:{family:F,size:9}},grid:{display:false}}}}
+});
+
+// 3. Profit WoW (Tab 2)
+new Chart(document.getElementById('profitWow'),{
+  type:'bar',
+  data:{
+    labels:['Meta','Google','Organic','Direct','Omnisend'],
+    datasets:[
+      {label:'W1',data:[4248,563,5030,4087,937],backgroundColor:'#5E9B62',borderRadius:3,barPercentage:0.4},
+      {label:'W2',data:[1461,349,4365,4260,787],backgroundColor:['#C46A5A','#C9973A','#5E9B62','#5E9B62','#5E9B62'],borderRadius:3,barPercentage:0.4}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v.toLocaleString(),font:{family:F,size:10}},grid:{color:'rgba(201,151,58,0.08)'}},x:{ticks:{font:{family:F,size:9}},grid:{display:false}}}}
+});
+
+// 4. Ad set ROAS (Tab 2)
+new Chart(document.getElementById('adsetRoas'),{
+  type:'bar',
+  data:{
+    labels:['Botox','Fakes','AD SET 1','BROAD','Post ID','AD SET 3','New ABO'],
+    datasets:[
+      {label:'W1 ROAS',data:[1.18,1.29,1.01,0.95,1.14,1.33,0],backgroundColor:'rgba(250,247,242,0.2)',borderRadius:3,barPercentage:0.38},
+      {label:'W2 ROAS',data:[1.61,1.39,1.32,1.29,0.96,0.75,null],backgroundColor:['#5E9B62','#5E9B62','#5E9B62','#C9973A','#C46A5A','#C46A5A','#9A7AC4'],borderRadius:3,barPercentage:0.38}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:2,ticks:{callback:v=>v.toFixed(1)+'x',font:{family:F,size:10}},grid:{color:'rgba(201,151,58,0.08)'}},x:{ticks:{font:{family:F,size:9},maxRotation:30},grid:{display:false}}}}
+});
+
+// 5. CPA trajectory (Tab 3)
+new Chart(document.getElementById('cpaTrajectory'),{
+  type:'line',
+  data:{
+    labels:['Mar 17','Mar 24','Apr 7','Apr 14','Apr 21','Apr 28'],
+    datasets:[
+      {label:'Actual/Projected CPA',data:[44.67,48.96,47,45,43,41],borderColor:'#C9973A',backgroundColor:'rgba(201,151,58,0.08)',borderWidth:2,tension:0.4,pointRadius:4,fill:true},
+      {label:'$45 target',data:[45,45,45,45,45,45],borderColor:'#5E9B62',borderWidth:1.5,borderDash:[4,3],pointRadius:0,backgroundColor:'transparent'}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:35,max:60,ticks:{callback:v=>'$'+v,font:{family:F,size:10}},grid:{color:'rgba(201,151,58,0.08)'}},x:{ticks:{font:{family:F,size:10}},grid:{display:false}}}}
+});
+
+// 6. Rolling profit (Tab 4)
+new Chart(document.getElementById('rollingProfit'),{
+  type:'bar',
+  data:{
+    labels:['Wk1 Mar17','Wk2 Mar24','Wk3 Mar31','Wk4 Apr7','Wk5 Apr14','Wk6 Apr21','Wk7 Apr28','Wk8 May5'],
+    datasets:[
+      {label:'Store Profit',data:[16099,12410,null,null,null,null,null,null],backgroundColor:'#5E9B62',borderRadius:4,barPercentage:0.6},
+      {label:'Projected',data:[null,null,14000,15500,16500,17500,19000,21000],backgroundColor:'rgba(201,151,58,0.3)',borderRadius:4,barPercentage:0.6,borderWidth:1,borderColor:'#C9973A',borderDash:[4,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v.toLocaleString(),font:{family:F,size:10}},grid:{color:'rgba(201,151,58,0.08)'}},x:{ticks:{font:{family:F,size:9},maxRotation:30},grid:{display:false}}}}
+});
+</script>
+
+<!-- WEEKLY DATA ENTRY SECTION - injected into Tab 4 -->
+<style>
+.data-entry-section{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:28px;margin-top:28px;box-shadow:0 2px 12px rgba(201,151,58,0.12);}
+.data-entry-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--plum);margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.data-entry-title::before{content:'📋';font-size:20px;}
+.data-entry-sub{font-size:12px;color:var(--text3);margin-bottom:20px;font-style:italic;}
+.week-form{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-col{}
+.form-col-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.form-row{display:flex;flex-direction:column;margin-bottom:12px;}
+.form-label{font-size:11px;color:var(--text2);font-weight:500;margin-bottom:4px;}
+.form-label span{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);font-weight:400;margin-left:4px;}
+.form-input{padding:8px 12px;border:1px solid var(--border2);border-radius:8px;font-family:'DM Mono',monospace;font-size:13px;color:var(--plum);background:#fdfaf6;transition:.2s;outline:none;}
+.form-input:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(201,151,58,0.1);}
+.form-input::placeholder{color:var(--text3);}
+.form-group{background:#f5eef3;border-radius:10px;padding:14px;margin-bottom:16px;}
+.form-group-title{font-size:11px;font-weight:500;color:var(--plum);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.save-btn{background:var(--plum);color:var(--gold);border:none;border-radius:10px;padding:12px 28px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s;width:100%;margin-top:8px;}
+.save-btn:hover{background:#f0e8ee;transform:translateY(-1px);}
+.saved-row{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:8px;display:grid;grid-template-columns:100px repeat(7,1fr) auto;gap:8px;align-items:center;font-size:11px;}
+.saved-row:hover{border-color:var(--border2);}
+.sr-week{font-family:'DM Mono',monospace;font-size:10px;color:var(--plum);font-weight:500;}
+.sr-val{font-family:'DM Mono',monospace;font-size:11px;text-align:right;}
+.sr-good{color:var(--green)}.sr-warn{color:var(--amber)}.sr-bad{color:var(--red)}
+.sr-del{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer;font-family:'DM Mono',monospace;}
+.sr-del:hover{background:var(--red);color:#fff;}
+.scorecard-header{background:#faf5f8;border:1px solid var(--border);border-radius:10px;padding:10px 16px;display:grid;grid-template-columns:100px repeat(7,1fr) auto;gap:8px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.no-data{text-align:center;padding:24px;color:var(--text3);font-size:13px;font-style:italic;border:1px dashed var(--border2);border-radius:10px;}
+.instruction-steps{background:var(--gold3);border:1px solid var(--amber-border);border-radius:10px;padding:16px;margin-bottom:20px;}
+.step{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(201,151,58,0.15);align-items:flex-start;}
+.step:last-child{border-bottom:none;}
+.step-num{width:24px;height:24px;background:var(--gold);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.step-text{font-size:12px;color:var(--text2);line-height:1.5;}
+.step-text strong{color:var(--plum);font-weight:500;}
+.wow-badge{display:inline-block;font-size:10px;font-family:'DM Mono',monospace;padding:2px 8px;border-radius:10px;margin-left:4px;}
+.wow-up{background:var(--green-bg);color:var(--green);}
+.wow-dn{background:var(--red-bg);color:var(--red);}
+.wow-flat{background:#f0ebe8;color:var(--text3);}
+.export-row{display:flex;gap:10px;margin-top:12px;}
+.export-btn{flex:1;background:#fff;border:1px solid var(--border2);color:var(--plum2);border-radius:8px;padding:10px;font-size:11px;cursor:pointer;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transition:.2s;text-align:center;}
+.export-btn:hover{border-color:var(--gold);color:var(--plum);}
+</style>
+
+<script>
+// ══════════════════════════════════════════════════════
+// WEEKLY DATA ENTRY MODULE
+// ══════════════════════════════════════════════════════
+
+const STORAGE_KEY = 'hg_weekly_scorecard_v1';
+
+function getStoredData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e) { return []; }
+}
+
+function saveData(rows) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); } catch(e) {}
+}
+
+function getWeekLabel() {
+  const d = new Date();
+  const options = { month:'short', day:'numeric' };
+  const start = new Date(d);
+  start.setDate(d.getDate() - d.getDay() + 1);
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  return start.toLocaleDateString('en-US', options) + '–' + end.toLocaleDateString('en-US', options);
+}
+
+function calcWoW(current, previous, invert) {
+  if (!previous || previous === 0) return null;
+  const pct = ((current - previous) / Math.abs(previous)) * 100;
+  const isGood = invert ? pct < 0 : pct > 0;
+  const sign = pct > 0 ? '+' : '';
+  const cls = isGood ? 'wow-up' : (Math.abs(pct) < 2 ? 'wow-flat' : 'wow-dn');
+  return `<span class="wow-badge ${cls}">${sign}${pct.toFixed(1)}%</span>`;
+}
+
+function fmtMoney(v) {
+  if (!v && v !== 0) return '—';
+  const n = parseFloat(v);
+  if (isNaN(n)) return '—';
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:0});
+}
+
+function fmtX(v) {
+  if (!v && v !== 0) return '—';
+  const n = parseFloat(v);
+  return isNaN(n) ? '—' : n.toFixed(2) + 'x';
+}
+
+function colorClass(val, good_threshold, bad_threshold, invert) {
+  const n = parseFloat(val);
+  if (isNaN(n)) return '';
+  if (!invert) {
+    if (n >= good_threshold) return 'sr-good';
+    if (n <= bad_threshold) return 'sr-bad';
+    return 'sr-warn';
+  } else {
+    if (n <= good_threshold) return 'sr-good';
+    if (n >= bad_threshold) return 'sr-bad';
+    return 'sr-warn';
+  }
+}
+
+function renderScorecard() {
+  const rows = getStoredData();
+  const container = document.getElementById('scorecard-rows');
+  if (!container) return;
+
+  if (rows.length === 0) {
+    container.innerHTML = '<div class="no-data">No data entered yet. Fill the form above and click Save to start your rolling scorecard.</div>';
+    return;
+  }
+
+  container.innerHTML = rows.map((row, i) => {
+    const prev = rows[i - 1];
+    const wowProfit = prev ? calcWoW(row.storeProfit, prev.storeProfit, false) : '';
+    const wowROAS = prev ? calcWoW(row.blendedROAS, prev.blendedROAS, false) : '';
+    const wowCPA = prev ? calcWoW(row.metaCPA, prev.metaCPA, true) : '';
+
+    return `<div class="saved-row">
+      <span class="sr-week">${row.weekLabel || 'Week ' + (i+1)}</span>
+      <span class="sr-val ${colorClass(row.storeProfit, 14000, 10000, false)}">${fmtMoney(row.storeProfit)}${wowProfit || ''}</span>
+      <span class="sr-val ${colorClass(row.blendedROAS, 2.0, 1.4, false)}">${fmtX(row.blendedROAS)}${wowROAS || ''}</span>
+      <span class="sr-val ${colorClass(row.metaROAS, 1.8, 1.2, false)}">${fmtX(row.metaROAS)}</span>
+      <span class="sr-val ${colorClass(row.metaCPA, 0, 0, true)}">${fmtMoney(row.metaCPA)}${wowCPA || ''}</span>
+      <span class="sr-val ${colorClass(row.metaProfit, 3500, 1500, false)}">${fmtMoney(row.metaProfit)}</span>
+      <span class="sr-val ${colorClass(row.googleROAS, 5, 2, false)}">${fmtX(row.googleROAS)}</span>
+      <span class="sr-val ${colorClass(row.totalSpend, 0, 0)}">${fmtMoney(row.totalSpend)}</span>
+      <button class="sr-del" onclick="deleteRow(${i})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function deleteRow(index) {
+  const rows = getStoredData();
+  rows.splice(index, 1);
+  saveData(rows);
+  renderScorecard();
+}
+
+function saveWeekData() {
+  const get = id => document.getElementById(id)?.value?.trim();
+  const weekLabel = get('inp-week') || getWeekLabel();
+  
+  const row = {
+    weekLabel,
+    storeProfit: parseFloat(get('inp-store-profit')) || 0,
+    blendedROAS: parseFloat(get('inp-blended-roas')) || 0,
+    metaROAS: parseFloat(get('inp-meta-roas')) || 0,
+    metaCPA: parseFloat(get('inp-meta-cpa')) || 0,
+    metaProfit: parseFloat(get('inp-meta-profit')) || 0,
+    googleROAS: parseFloat(get('inp-google-roas')) || 0,
+    totalSpend: parseFloat(get('inp-total-spend')) || 0,
+    metaSpend: parseFloat(get('inp-meta-spend')) || 0,
+    googleSpend: parseFloat(get('inp-google-spend')) || 0,
+    amazonRev: parseFloat(get('inp-amazon-rev')) || 0,
+    aov: parseFloat(get('inp-aov')) || 0,
+    returnRate: parseFloat(get('inp-return-rate')) || 0,
+    notes: get('inp-notes') || '',
+    savedAt: new Date().toISOString()
+  };
+
+  const rows = getStoredData();
+  rows.push(row);
+  saveData(rows);
+  renderScorecard();
+
+  // Clear form
+  ['inp-week','inp-store-profit','inp-blended-roas','inp-meta-roas','inp-meta-cpa',
+   'inp-meta-profit','inp-google-roas','inp-total-spend','inp-meta-spend','inp-google-spend',
+   'inp-amazon-rev','inp-aov','inp-return-rate','inp-notes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+
+  // Visual confirmation
+  const btn = document.querySelector('.save-btn');
+  if (btn) {
+    btn.textContent = '✓ Saved!';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = 'Save Weekly Data →';
+      btn.style.background = '';
+    }, 2000);
+  }
+}
+
+function exportCSV() {
+  const rows = getStoredData();
+  if (!rows.length) { alert('No data to export yet.'); return; }
+  const headers = ['Week','Store Profit','Blended ROAS','Meta ROAS','Meta CPA','Meta Profit','Google ROAS','Total Spend','Meta Spend','Google Spend','Amazon Rev','AOV','Return Rate %','Notes'];
+  const csvRows = [headers.join(',')];
+  rows.forEach(r => {
+    csvRows.push([r.weekLabel,r.storeProfit,r.blendedROAS,r.metaROAS,r.metaCPA,r.metaProfit,r.googleROAS,r.totalSpend,r.metaSpend,r.googleSpend,r.amazonRev,r.aov,r.returnRate,'"'+(r.notes||'')+'"'].join(','));
+  });
+  const blob = new Blob([csvRows.join('\n')], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'HG-Weekly-Scorecard.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearAllData() {
+  if (confirm('Are you sure you want to delete all saved weekly data? This cannot be undone.')) {
+    saveData([]);
+    renderScorecard();
+  }
+}
+
+// Pre-fill week label on load
+window.addEventListener('DOMContentLoaded', () => {
+  const wl = document.getElementById('inp-week');
+  if (wl) wl.placeholder = getWeekLabel();
+  renderScorecard();
+});
+</script>
+
+</body>
+</html>
